@@ -8259,7 +8259,19 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
     }
 
 	//Information Sheet
-    window.InformationSheetKeyDown = function(event) {
+    let informationSheetUnloaded = false;
+    const originalUnload = window.InformationSheetUnload;
+    window.InformationSheetUnload = function (...args) {
+        informationSheetUnloaded = true;
+        return originalUnload.apply(this, args);
+    };
+    const originalLoad = window.InformationSheetLoad;
+    window.InformationSheetLoad = function (...args) {
+        informationSheetUnloaded = false;
+        return originalLoad.apply(this, args);
+    };
+    window.InformationSheetKeyDown = function (event) {
+        if (!ifkeys || informationSheetUnloaded) return;
         if (ifkeys == true) {
             if (event.code === "KeyB") {
                 if (ifyes == true) {
