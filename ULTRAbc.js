@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name ULTRAbc
 // @namespace https://www.bondageprojects.com/
-// @version 6.5
+// @version 6.6
 // @description Everything you'll ever need for BC
 // @author Nemesea
 // @match https://bondageprojects.elementfx.com/*
@@ -103,8 +103,8 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         return;
     }
 
-    const UBCver = "6.5";
-    const UBCver0 = "6.4";
+    const UBCver = "6.6";
+    const UBCver0 = "6.5";
     const modApi = bcModSDK.registerMod({
         name: 'ULTRAbc',
         fullName: 'Ultra Bondage Club',
@@ -976,6 +976,8 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         autojoin = false;
         bgall = false;
         bl = 0;
+		blindness = 0;
+        blurmode = 0;
         ccards = 30;
         cdeck = 0;
         cextra = false;
@@ -995,6 +997,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         fullseed = false;
         frkeys = false;
         gl = 0;
+		hearing = 0;
         highfame = false;
         hotkeys = false;
         ifext = false;
@@ -1112,6 +1115,8 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         autojoin = data.autojoin;
         bgall = data.bgall;
         bl = data.bl;
+		blindness = data.blindness;
+        blurmode = data.blurmode;
         ccards = (data.ccards ?? 30) * 1;
         cdeck = (data.cdeck ?? 0) * 1;
         cextra = data.cextra;
@@ -1131,6 +1136,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         fullseed = data.fullseed;
         frkeys = data.frkeys;
         gl = (data.gaglevel ?? 0) * 1;
+		hearing = data.hearing;
         highfame = data.highfame;
         hotkeys = data.hotkeys;
         ifext = data.ifext;
@@ -1255,12 +1261,12 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
             pronoun2 = data.pronoun2;
             pronoun3 = data.pronoun3;
             pronoun4 = data.pronoun4;
-            blindness = 0;
-            blurmode = 0;
+            blindness = data.blindness;
+            blurmode = data.blurmode;
             csname = data.csname;
             frname = data.frname;
             gamestable = data.gamestable;
-            hearing = 0;
+            hearing = data.hearing;
             ifname = data.ifname;
             mgl = 0;
             minigame = "";
@@ -1308,6 +1314,8 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
             "animstate": animstate,
             "bgall": bgall,
             "bl": bl,
+            "blindness": blindness,
+            "blurmode": blurmode,
             "ccards": ccards,
             "cdeck": cdeck,
             "cextra": cextra,
@@ -1321,6 +1329,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
             "frname": frname,
             "gamestable": gamestable,
             "gaglevel": gl,
+			"hearing": hearing,
             "ifext": ifext,
             "ifname": ifname,
             "ifshare": ifshare,
@@ -1403,6 +1412,8 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
             "notalk": notalk,
             "reaction": reaction,
             "unrestrict": unrestrict,
+			"usoft": usoft,
+			"utotal": utotal,
             "allcolor": Allcolor,
             "clothes": Clothes,
             "invisible": Invisible,
@@ -1615,6 +1626,12 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 ini = 1;
                 UBCsettings();
                 FBCsettings();
+				if (utotal == true) usoft = true;
+                if ((usoft == true) && (unrestrict == 0)) softUnrestrict();
+                if ((usoft == false) && (unrestrict != 0)) nosoftUnrestrict();
+                if ((utotal == true) && (unrestrict != 2)) totalUnrestrict();
+                if ((utotal == false) && (unrestrict == 2)) nototalUnrestrict();
+                installPlayerHooks(); 
                 runUBC();
             } catch (err) {
                 console.log(err);
@@ -1909,54 +1926,27 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         };
         Player.UBC.ubcSettings.ListChat2 = ListChat2;
 
-        let ListGeneral = [{
-                label: "EnableSafeword",
-                check: () => Player.GameplaySettings.EnableSafeword,
-                click: () => {
-                    const canToggle = !Player.IsRestrained() && !Player.IsChaste();
-                    const enabled = Player.GameplaySettings.EnableSafeword;
-                    if (canToggle || enabled) {
-                        if (PreferenceSafewordConfirm) {
-                            Player.GameplaySettings.EnableSafeword = !enabled;
-                            PreferenceSafewordConfirm = false;
-                        } else {
-                            PreferenceSafewordConfirm = true;
-                        }
-                    }
-                    const checkbox = /** @type {HTMLInputElement} */ (ElementWrap("preference-immersion-EnableSafeword"));
-                    checkbox.checked = Player.GameplaySettings.EnableSafeword;
-                    const label = TextGet(PreferenceSafewordConfirm ? "ConfirmSafeword" : "EnableSafeword");
-                    ElementWrap("preference-immersion-EnableSafeword-label").textContent = label;
-                },
-                disabled: (onHighDifficulty) => onHighDifficulty
-            },
-            {
-                label: "OfflineLockedRestrained",
-                check: () => Player.GameplaySettings.OfflineLockedRestrained,
-                click: (value) => Player.GameplaySettings.OfflineLockedRestrained = value,
-                disabled: (onHighDifficulty) => onHighDifficulty
-            },
-            {
-                label: "ForceFullHeight",
-                check: () => Player.VisualSettings.ForceFullHeight,
-                click: (value) => Player.VisualSettings.ForceFullHeight = value,
-            },
-            {
-                label: "ItemsAffectExpressions",
-                check: () => Player.OnlineSharedSettings.ItemsAffectExpressions,
-                click: (value) => Player.OnlineSharedSettings.ItemsAffectExpressions = value,
-            },
-            {
-                label: "DisablePickingLocksOnSelf",
-                check: () => Player.OnlineSharedSettings.DisablePickingLocksOnSelf,
-                click: (value) => Player.OnlineSharedSettings.DisablePickingLocksOnSelf = value,
-            },
-            {
-                label: "DisableAutoMaid",
-                check: () => !Player.GameplaySettings.DisableAutoMaid,
-                click: (value) => Player.GameplaySettings.DisableAutoMaid = !value,
-                disabled: (onHighDifficulty) => onHighDifficulty
-            }
+        let GeneralOrder = [
+	        "EnableSafeword",
+	        "OfflineLockedRestrained",
+	        "ForceFullHeight",
+	        "ItemsAffectExpressions",
+	        "DisablePickingLocksOnSelf",
+	        "DisableAutoMaid",
+	        "ShowNameInTitle",
+        ];
+        let generalbase = PreferenceSubscreenGeneralCheckboxes;
+        let generalbyLabel = new Map(generalbase.map((setting) => [setting.label, setting]));
+        let generalorderedLabels = new Set(GeneralOrder);
+        let ListGeneral = [
+	        ...GeneralOrder.map((label) => {
+		        let generalsetting = generalbyLabel.get(label);
+		        if (!generalsetting) {
+		            throw new Error(`Unknown BC general preference: ${label}`);
+		        }
+		        return generalsetting;
+	        }),
+	        ...generalbase.filter((setting) => !generalorderedLabels.has(setting.label)),
         ];
         Player.UBC.ubcSettings.ListGeneral = ListGeneral;
 
@@ -2490,6 +2480,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                     if (foundElement) i = menuElements[UBCPreferenceSubscreen].length;
                     if (Player.UBC.ubcSettings.talkMoan == false) Player.UBC.ubcSettings.whisperMoan = false;
                     if (Player.UBC.ubcSettings.vibeMoan == false) Player.UBC.ubcSettings.xvibeMoan = false;
+		    if (Player.UBC.ubcSettings.utotal == true) Player.UBC.ubcSettings.usoft = true;
                 }
             }
 
@@ -2643,24 +2634,10 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 profile = data.profile;
                 reaction = data.reaction;
                 BabyTalkOn = false;
-                if ((blindness > 0) && (blindness < 5)) {
-                    let fn1 = blindLevels[blindness - 1];
-                    fn1();
-                    Player.GetBlindLevel = fn1;
-                }
-                if ((blurmode > 0) && (blurmode < 6)) {
-                    let fn2 = blurLevels[blurmode - 1];
-                    fn2();
-                    Player.GetBlurLevel = fn2;
-                }
                 GagTalkOn = false;
                 if ((gl > 0) && (gl != 11)) GagTalkOn = true;
                 if (gl == 11) BabyTalkOn = true;
-                if ((hearing > 0) && (hearing < 7)) {
-                    let fn3 = deafLevels[hearing - 1];
-                    fn3();
-                    Player.GetDeafLevel = fn3;
-                }
+                installPlayerHooks();
                 if (profile == 0) profileName = "default";
                 if (profile == 1) profileName = "bunny";
                 if (profile == 2) profileName = "cow";
@@ -2674,8 +2651,11 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 if (profile == 10) profileName = "wolf";
                 if (st == 0) StutterOn = false;
                 if (st > 0) StutterOn = true;
+                if (utotal == true) usoft = true;
                 if ((usoft == true) && (unrestrict == 0)) softUnrestrict();
+                if ((usoft == false) && (unrestrict != 0)) nosoftUnrestrict();
                 if ((utotal == true) && (unrestrict != 2)) totalUnrestrict();
+                if ((utotal == false) && (unrestrict == 2)) nototalUnrestrict();
                 silentMode();
                 M_MOANER_saveControls();
                 if (afkinfo == true) {
@@ -2720,14 +2700,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
 				DOGSsettings();
                 if ((noescape == true) && (unrestrict == 2)) {
                     Player.UBC.ubcSettings.utotal = false;
-                    Player.CanInteract = function() {
-                        return !this.HasEffect("Block");
-                    };
-                    Player.CanTalk = function() {
-                        const GagEffect = SpeechTransformGagGarbleIntensity(this);
-                        return (GagEffect <= 0);
-                    };
-                    unrestrict = 0;
+                    nototalUnrestrict();
                     M_MOANER_saveControls();
                 }
                 if (Wardrobe != {}) {
@@ -3268,8 +3241,8 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 addMenuCheckbox(64, 64, UBCT("ExtendSilentModeToSafeword"), "silsafe",
                     UBCT("WhenSilentModeIsEnabledYouCan"), "!Player.UBC.ubcSettings.silent", 150
                 );
-                addMenuCheckbox(64, 64, UBCT("EnableUnrestrictSoftMode"), "usoft",
-                    UBCT("EffectsOfThisModeAlsoAvailable"), false, 150
+                 addMenuCheckbox(64, 64, UBCT("EnableUnrestrictSoftMode"), "usoft",
+                    UBCT("EffectsOfThisModeAlsoAvailable"), "Player.UBC.ubcSettings.utotal", 150
                 );
                 addMenuCheckbox(64, 64, UBCT("EnableUnrestrictTotalMode"), "utotal",
                     UBCT("BesidesAllUnrestrictSoftEffects"), "Player.UBC.ubcSettings.noescape", 150
@@ -3682,11 +3655,6 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         return next(args);
     });
 
-    modApi.hookFunction('ChatBlockItemRun', 4, async (args, next) => {
-        TintsEffect();
-        return next(args);
-    });
-
     modApi.hookFunction('ChatRoomClick', 4, (args, next) => {
         let drawpos = ChatRoomMapViewSplitPosition;
         if (extbuttons == true) {
@@ -3750,17 +3718,6 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 SosClick();
                 return true;
             }
-        }
-        return ret;
-    });
-
-    modApi.hookFunction('ChatRoomMapViewCalculatePerceptionMasks', 4, (args, next) => {
-        const ret = next(args);
-        if ((mapfull) || (mapfull2)) {
-            if ((ChatRoomData.MapData == null) || (ChatRoomData.MapData.Type == null) || (ChatRoomData.MapData.Type == "Never")) return;
-            if (mapfull) ChatRoomMapViewVisibilityMask.fill(true);
-            if (mapfull2) ChatRoomMapViewAudibilityMask.fill(true);
-            return;
         }
         return ret;
     });
@@ -4231,6 +4188,18 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
             next(args);
         });
     }
+
+	modApi.hookFunction("MapManager.Map.updatePlayerPerception", 4, function(args, next) {
+        const result = next(args);
+        const settings = Player?.UBC?.ubcSettings;
+        if (settings?.mapfull === true && typeof this?.sightMask?.fill === "function") {
+            this.sightMask.fill(true);
+        }
+        if (settings?.mapfull2 === true && typeof this?.hearingMask?.fill === "function") {
+            this.hearingMask.fill(true);
+        }
+        return result;
+    })
 
     async function ULTRATitleExit() {
         modApi.hookFunction('TitleExit', 4, (args, next) => {
@@ -4987,6 +4956,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         return next(args);
     });
 
+    
     modApi.hookFunction('InformationSheetRun', 4, (args, next) => {
         if (!InformationSheetSelection) return;
         InformationSheetBackground = ifname;
@@ -5829,6 +5799,11 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
     });
 
     modApi.hookFunction('ChatAdminRoomCustomizationRun', 4, (args, next) => {
+        TintsEffect();
+        return next(args);
+    });
+
+	modApi.hookFunction('ChatBlockItemRun', 4, async (args, next) => {
         TintsEffect();
         return next(args);
     });
@@ -8310,7 +8285,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
             return false;
         }
     }
-
+	
     //Locks
     function ExclusivePadlock() {
         setTimeout(function() {
@@ -8639,14 +8614,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                             });
                             if (unrestrict == 2) {
                                 Player.UBC.ubcSettings.utotal = false;
-                                unrestrict = 0;
-                                Player.CanInteract = function() {
-                                    return !this.HasEffect("Block");
-                                };
-                                Player.CanTalk = function() {
-                                    const GagEffect = SpeechTransformGagGarbleIntensity(this);
-                                    return (GagEffect <= 0);
-                                };
+								nototalUnrestrict();             
                             }
                         } else {
                             Player.UBC.ubcSettings.noescape = false;
@@ -9733,90 +9701,103 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         if (CellOpenTimer == null) CellOpenTimer = 0;
     }
 
-    //Unrestrict
+    //Unrestrict and forced effects
+    let playerHooksInstalled = false;
+    
+    function installPlayerHooks() {
+        if (playerHooksInstalled) return;
+        playerHooksInstalled = true;
+
+        const total = (name, value) => modApi.hookFunction(name, 10, (args, next) => (unrestrict == 2) ? value : next(args));
+        total("Player.CanInteract", true);
+        total("Player.CanTalk", true);
+        total("Player.CanChangeOwnClothes", true); 
+        total("Player.IsPlugged", false);
+        total("Player.IsVulvaChaste", false);
+        modApi.hookFunction("DialogHasKey", 10, (args, next) => {
+            if (unrestrict != 2) return next(args);
+            const [C] = args;
+            if (C.IsPlayer()) return true;
+            if (C.OnlineSharedSettings.UBC == undefined) return false;
+            if (!C.OnlineSharedSettings.Uwall) return true;
+            return (C.OnlineSharedSettings.Ulist != undefined) && C.OnlineSharedSettings.Ulist.includes(Player.MemberNumber);
+        });
+
+        modApi.hookFunction("InventoryGroupIsBlocked", 10, (args, next) => (unrestrict >= 1) ? false : next(args));
+
+        modApi.hookFunction("Player.GetBlindLevel", 10, (args, next) => ((blindness > 0) && (blindness < 5)) ? blindLevels[blindness - 1]() : next(args));
+        modApi.hookFunction("Player.GetBlurLevel", 10, (args, next) => ((blurmode > 0) && (blurmode < 6)) ? blurLevels[blurmode - 1]() : next(args));
+        modApi.hookFunction("Player.GetDeafLevel", 10, (args, next) => ((hearing > 0) && (hearing < 7)) ? deafLevels[hearing - 1]() : next(args));
+    }
+
+    function nosoftUnrestrict() {
+        unrestrict = 0;
+        Player.GameplaySettings.BlindDisableExamine = true;  
+        const itemsToDelete = [
+	    ["BountySuitcase", "ItemMisc"],
+	    ["BountySuitcaseEmpty", "ItemMisc"],
+	    ["ClubSlaveCollar", "ItemNeck"],
+	    ["FourLimbsShackles", "ItemArms"],
+	    ["MilkCan", "ItemDevices"],
+	    ["SlaveCollar", "ItemNeck"],
+	    ["WaterCell", "ItemDevices"],
+	    ["WoodenMaidTray", "ItemMisc"],
+	    ["WoodenMaidTrayFull", "ItemMisc"],
+	    ["WoodenPaddle", "ItemMisc"],
+        ];
+        for (const [name, group] of itemsToDelete) {
+	    InventoryDelete(Player, name, group, false);
+        }
+        ServerPlayerInventorySync();
+    }
+
+    function nototalUnrestrict() {
+        unrestrict = 1;
+    }
+
     function softUnrestrict() {
         unrestrict = 1;
-        InventoryGroupIsBlocked = function(C, GroupName) {
-            return false;
-        }
         Player.GameplaySettings.BlindDisableExamine = false;
-        Asset.forEach(e => {
-            if (e.Value < 0) e.Value = 1;
-        });
-        InventoryAdd(Player, "BountySuitcase", "ItemMisc");
-        InventoryAdd(Player, "BountySuitcaseEmpty", "ItemMisc");
-        InventoryAdd(Player, "ClubSlaveCollar", "ItemNeck");
-        InventoryAdd(Player, "FourLimbsShackles", "ItemArms");
-        InventoryAdd(Player, "MilkCan", "ItemDevices");
-        InventoryAdd(Player, "SlaveCollar", "ItemNeck");
-        InventoryAdd(Player, "WaterCell", "ItemDevices");
-        InventoryAdd(Player, "WoodenMaidTray", "ItemMisc");
-        InventoryAdd(Player, "WoodenMaidTrayFull", "ItemMisc");
-        InventoryAdd(Player, "WoodenPaddle", "ItemMisc");
+        const itemsToAdd = [
+	    ["BountySuitcase", "ItemMisc"],
+	    ["BountySuitcaseEmpty", "ItemMisc"],
+	    ["ClubSlaveCollar", "ItemNeck"],
+	    ["FourLimbsShackles", "ItemArms"],
+	    ["MilkCan", "ItemDevices"],
+	    ["SlaveCollar", "ItemNeck"],
+	    ["WaterCell", "ItemDevices"],
+	    ["WoodenMaidTray", "ItemMisc"],
+	    ["WoodenMaidTrayFull", "ItemMisc"],
+	    ["WoodenPaddle", "ItemMisc"],
+        ];
+        for (const [name, group] of itemsToAdd) {
+	    InventoryAdd(Player, name, group, false);
+        }
+        ServerPlayerInventorySync();
         Player.Inventory.forEach(item => item.Asset.Enable = true);
     }
 
+    //Struggle for Unrestrict Total mode
+    modApi.hookFunction('StruggleMinigameStart', 4, (args, next) => {
+        const ret = next(args);
+        const [, MiniGame, PrevItem] = args;
+        if ((unrestrict == 2) && (PrevItem != null) && StruggleMinigameIsRunning()) {
+            if (MiniGame === "LockPick") {
+                StruggleLockPickSet = StruggleLockPickSet.map(() => true);
+                StruggleLockPickProgressSkill = 0;
+                StruggleLockPickSuccessTime = CurrentTime;
+            } else {
+                StruggleProgressSkill = 0;
+                StruggleProgress = 100;
+            }
+        }
+        return ret;
+    });
+
     function totalUnrestrict() {
         softUnrestrict();
-        unrestrict = 2;
-        Player.CanInteract = function() {
-            return true;
-        }
-        Player.CanTalk = function() {
-            return true;
-        }
-        Player.IsPlugged = function() {
-            return false;
-        }
-        Player.IsVulvaChaste = function() {
-            return false;
-        }
-        Player.CanChange = function() {
-            return true;
-        }
-        InventoryGroupIsBlocked = function(C, GroupName) {
-            return false;
-        }
-        DialogHasKey = function(C, Item) {
-            if (C.IsPlayer()) {
-                return true;
-            } else {
-                if (C.OnlineSharedSettings.UBC == undefined) {
-                    return false;
-                } else {
-                    if (C.OnlineSharedSettings.Uwall) {
-                        if (C.OnlineSharedSettings.Ulist == undefined) {
-                            return false;
-                        } else {
-                            if (C.OnlineSharedSettings.Ulist.includes(Player.MemberNumber)) {
-                                return true;
-                            } else {
-                                return false;
-                            }
-                        }
-                    } else {
-                        return true;
-                    }
-                }
-            }
-        }
-        StruggleLockPickProgressStart = function(C, Item) {
-            InventoryUnlock(CurrentCharacter, CurrentCharacter.FocusGroup.Name);
-            ChatRoomCharacterItemUpdate(CurrentCharacter, CurrentCharacter.FocusGroup.Name);
-            DialogLeave();
-        }
-        StruggleProgressStart = function(C, PrevItem, NextItem) {
-            if (InventoryGet(CurrentCharacter, CurrentCharacter.FocusGroup.Name) == null) {
-                if (C != Player || PrevItem == null || ((PrevItem != null) && (!InventoryItemHasEffect(PrevItem, "Lock", true) || DialogCanUnlock(C, PrevItem)) && ((Player.CanInteract() && !InventoryItemHasEffect(PrevItem, "Mounted", true)) || StruggleStrengthGetDifficulty(C, PrevItem, NextItem).auto >= 0))) {
-                    StruggleProgressCurrentMinigame = "Strength";
-                    StruggleStrengthStart(C, PrevItem, NextItem);
-                }
-            } else {
-                InventoryUnlock(CurrentCharacter, CurrentCharacter.FocusGroup.Name);
-                InventoryRemove(CurrentCharacter, CurrentCharacter.FocusGroup.Name);
-                ChatRoomCharacterItemUpdate(CurrentCharacter, CurrentCharacter.FocusGroup.Name);
-            }
-        }
+        usoft = true;
+        unrestrict = 2;   
     }
 
     //Vision
@@ -12231,29 +12212,38 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         }
     }])
 
-    CommandCombine([{
+	CommandCombine([{
         Tag: 'boost',
         get Description() {
             return UBCT("CommandBoost");
         },
         Action: () => {
             if (noescape) {
-                let msg = umsg1 + umsg3;
-                infomsg(msg);
-            } else {
-                SkillSetModifier(Player, "Bondage", +5, 3600000);
-                SkillSetModifier(Player, "Dressage", +5, 3600000);
-                SkillSetModifier(Player, "Evasion", +5, 3600000);
-                SkillSetModifier(Player, "Infiltration", +5, 3600000);
-                SkillSetModifier(Player, "LockPicking", +5, 3600000);
-                SkillSetModifier(Player, "SelfBondage", +5, 3600000);
-                SkillSetModifier(Player, "Willpower", +5, 3600000);
-                let msg = UBCT("YouFeelAllYourSkillsBoostedChanges");
-                infomsg(msg);
+                infomsg(umsg1 + umsg3);
+                return;
+            }
+            let skills = [
+                "Bondage",
+                "Dressage",
+                "Evasion",
+                "Infiltration",
+                "LockPicking",
+                "SelfBondage",
+                "Willpower"
+            ];
+            let skillsAlreadyAtMax = 0;
+            for (let i = 0; i < skills.length; i++) {
+                let skill = skills[i];
+                let modifier = SkillGetModifier(Player, skill);
+                if (modifier == 10) skillsAlreadyAtMax++;
+                SkillSetModifier(Player, skill, modifier + 5, 3600000);
+            }
+            if (skillsAlreadyAtMax != skills.length) {
+                infomsg(UBCT("YouFeelAllYourSkillsBoostedChanges"));
             }
         }
-    }])
-
+    }]);
+   
     CommandCombine([{
         Tag: 'btalk',
         get Description() {
@@ -13574,6 +13564,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                                         if (lk == 18) target.Appearance[A].Property.LockedBy = "\u{6DEB}\u{7EB9}\u{9501}LuziPadlock";
                                         if (lk == 19) {
                                             target.Appearance[A].Property.LockedBy = "ExclusivePadlock";
+											target.Appearance[A].Property.HonestLock = "Honest Lock";
                                             target.Appearance[A].Property.IsDeviousLock = true;
                                         }
                                         if (lk == 20) {
@@ -13625,14 +13616,15 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         },
         Action: () => {
             if (!IsMapRoom()) return infomsg(umsg5);
-            const fogEnabled = !!ChatRoomData.MapData.Fog;
-            ChatRoomData.MapData.Fog = !fogEnabled;
+            const mapData = ChatRoomData.MapData;
+            const fogEnabled = !!mapData.Fog;
+            mapData.Fog = !fogEnabled;
+            MapManager.OnMapDataUpdated();
+            ServerSend("ChatRoomMapData", mapData);
             const status = fogEnabled ? UBCT("Disabled") : UBCT("Enabled");
-            infomsg(UBCT("FogInCurrentMappedRoomIsNoVisible", {
-                status
-            }));
+            infomsg(UBCT("FogInCurrentMappedRoomIsNoVisible", { status }));
         }
-    }])
+    }])  
 
     CommandCombine([{
         Tag: 'mapkeys',
@@ -13996,7 +13988,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                     MBSwhdata.FortuneWheelItemSets.forEach((item, i) => {
                         if (item != null) {
                             found = true;
-                            ChatRoomSendLocal(i + " - " + ChatRoomHTMLEntities(item.name));
+                            ChatRoomSendLocal(i + " - " + item.name);
                         }
                     });
                 }
@@ -15667,19 +15659,23 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 let stringdevious2 = stringdevious1.split(/[ ,]+/);
                 let ltd = stringdevious2[0];
                 let acd = stringdevious2[1];
+				let bcd = stringdevious2[2];
                 if ((!CommonIsNumeric(ltd)) && (ltd == "?")) {
                     let Result = [];
                     let Roll = Math.floor(Math.random() * 720) + 1;
                     Result.push(Roll);
                     ltd = Result;
                 }
-                if ((ltd > -1) && (acd > -1) && (acd < 2)) {
-                    let anticheat = "";
+                if ((ltd > -1) && (acd > -1) && (acd < 2) && (bcd > -1) && (bcd < 2)) {
+                    let anticheat1 = "";
+					let anticheat2 = "";
                     let mn = Player.MemberNumber;
                     let unlock = "";
                     if (ltd == 0) unlock = undefined;
-                    if (acd == 0) anticheat = false;
-                    if (acd == 1) anticheat = true;
+                    if (acd == 0) anticheat1 = false;
+                    if (acd == 1) anticheat1 = true;
+					if (bcd == 0) anticheat2 = false;
+                    if (bcd == 1) anticheat2 = true;
                     let devious = 0;
                     let DOGS = Player.ExtensionSettings.DOGS;
                     if (DOGS) {
@@ -15687,8 +15683,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                         if (DOGSdata.deviousPadlock.state == true) {
                             for (let A = 0; A < Player.Appearance.length; A++)
                                 if ((Player.Appearance[A].Property != null) &&
-                                    (Player.Appearance[A].Property.LockedBy == "ExclusivePadlock") &&
-                                    (Player.Appearance[A].Property.IsDeviousLock == true)) {
+                                    (Player.Appearance[A].Property.LockedBy == "ExclusivePadlock")) {
                                     devious = devious + 1;
                                     let p = DOGSdata.deviousPadlock.itemGroups;
                                     let Group = Player.Appearance[A].Asset.Group.Name;
@@ -15701,11 +15696,14 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                                     }
                                     let value = {
                                         item: q,
-                                        memberNumbers: [],
-                                        minimumRole: 0,
-                                        note: "",
                                         owner: mn,
-                                        preventCheatCommands: anticheat,
+                                        lockTag: "Honest Lock",
+                                        baseLock: "ExclusivePadlock",
+                                        minimumRole: 0,
+                                        memberNumbers: [],
+                                        note: "",
+                                        preventCheatCommands: anticheat1,
+                                        preventCheatButtons: anticheat2,
                                         unlockTime: unlock,
                                     };
                                     DOGSdata.deviousPadlock.itemGroups[Group] = value;
@@ -17611,17 +17609,27 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
             return UBCT("CommandWeaken");
         },
         Action: () => {
-            SkillSetModifier(Player, "Bondage", -5, 3600000);
-            SkillSetModifier(Player, "Dressage", -5, 3600000);
-            SkillSetModifier(Player, "Evasion", -5, 3600000);
-            SkillSetModifier(Player, "Infiltration", -5, 3600000);
-            SkillSetModifier(Player, "LockPicking", -5, 3600000);
-            SkillSetModifier(Player, "SelfBondage", -5, 3600000);
-            SkillSetModifier(Player, "Willpower", -5, 3600000);
-            let msg = UBCT("YouFeelAllYourSkillsWeakened");
-            infomsg(msg);
+            let skills = [
+                "Bondage",
+                "Dressage",
+                "Evasion",
+                "Infiltration",
+                "LockPicking",
+                "SelfBondage",
+                "Willpower"
+            ];
+            let skillsAlreadyAtMin = 0;
+            for (let i = 0; i < skills.length; i++) {
+                let skill = skills[i];
+                let modifier = SkillGetModifier(Player, skill);
+                if (modifier == -10) skillsAlreadyAtMin++;
+                SkillSetModifier(Player, skill, modifier - 5, 3600000);
+            }
+            if (skillsAlreadyAtMin != skills.length) {
+                infomsg(UBCT("YouFeelAllYourSkillsWeakened"));
+            }
         }
-    }])
+    }]);
 
     CommandCombine([{
         Tag: 'wexport',
