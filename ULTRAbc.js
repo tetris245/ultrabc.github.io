@@ -4916,8 +4916,8 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
 
     //Information Sheet
 	modApi.patchFunction("InformationSheetDuration", {
-        "includeYears: true,": "includeYears: !Player.UBC.ubcSettings.onlydays,",
-        "includeMonths: true,": "includeMonths: !Player.UBC.ubcSettings.onlydays,",
+        "includeYears: true,": "includeYears: !Player?.UBC?.ubcSettings?.onlydays,",
+        "includeMonths: true,": "includeMonths: !Player?.UBC?.ubcSettings?.onlydays,",
     });
 
     modApi.patchFunction("InformationSheetIdentitySection", {
@@ -4984,8 +4984,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
     });
 
     modApi.patchFunction("InformationSheetTimestampTooltip", {
-        "const precise = CommonFormatDurationRange(CurrentTime, start, { showFull: true });":
-        "let precise = CommonFormatDurationRange(CurrentTime, start, { showFull: true }); if (Player.UBC.ubcSettings.onlydays == true) precise = CommonFormatDurationRange(CurrentTime, start, { showFull: true, includeYears: true, includeMonths: true, includeDays: true })",
+        "const precise = CommonFormatDurationRange(CurrentTime, start, { showFull: true });": "let precise = CommonFormatDurationRange(CurrentTime, start, { showFull: true }); if (Player?.UBC?.ubcSettings?.onlydays == true) precise = CommonFormatDurationRange(CurrentTime, start, { showFull: true, includeYears: true, includeMonths: true, includeDays: true })",
     });
        
     //Introduction
