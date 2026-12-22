@@ -483,6 +483,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
     let kp = 0;
     //False until M_MOANER_initControls has read the saved settings: nothing may be saved before that
     let ubcSettingsLoaded = false;
+	let playerHooksInstalled = false;
     let altinfo = true;
     let ChatSearchRoomBottom = "chat-search-room-bottom";
     let lastAfkMessageTime = 0;
@@ -1633,6 +1634,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 if ((utotal == false) && (unrestrict == 2)) nototalUnrestrict();
                 installPlayerHooks(); 
                 runUBC();
+				MoanerIsLoaded = true;
             } catch (err) {
                 console.log(err);
             }
@@ -9699,9 +9701,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         if (CellOpenTimer == null) CellOpenTimer = 0;
     }
 
-    //Unrestrict and forced effects
-    let playerHooksInstalled = false;
-    
+    //Unrestrict and forced effects   
     function installPlayerHooks() {
         if (playerHooksInstalled) return;
         playerHooksInstalled = true;
