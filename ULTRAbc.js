@@ -1475,7 +1475,6 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 }
                 //console.log("window.CurrentScreen="+window.CurrentScreen);
                 //console.log("MoanerIsLoaded found");
-                MoanerIsLoaded = true;
                 M_MOANER_initControls();
                 Player.UBC = UBCver;
                 console.log("ULTRAbc loaded: Version " + UBCver);
