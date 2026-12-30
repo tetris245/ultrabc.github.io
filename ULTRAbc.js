@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name ULTRAbc
 // @namespace https://www.bondageprojects.com/
-// @version 6.6
+// @version 6.7
 // @description Everything you'll ever need for BC
 // @author Nemesea
 // @match https://bondageprojects.elementfx.com/*
@@ -103,8 +103,8 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         return;
     }
 
-    const UBCver = "6.6";
-    const UBCver0 = "6.5";
+    const UBCver = "6.7";
+    const UBCver0 = "6.6";
     const modApi = bcModSDK.registerMod({
         name: 'ULTRAbc',
         fullName: 'Ultra Bondage Club',
@@ -121,11 +121,11 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
     // - /ulang saves it on the account, which wins after login (also when UBC is loaded at account level)
     const UBC_SCRIPT_URL = document.currentScript?.src?.includes("ULTRAbc") ? document.currentScript.src : "https://tetris245.github.io/ultrabc.github.io/ULTRAbc.js";
     const UBC_TEXT_URL = UBC_SCRIPT_URL.replace(/[^/]*$/, "") + "translations/";
-    const UBC_LANGUAGES = ["EN", "CN", "ES"];
+    const UBC_LANGUAGES = ["EN", "CN", "TW", "ES"];
     const UBC_LANGUAGES_FROM_BC = {
         EN: "EN",
         CN: "CN",
-        TW: "CN"
+        TW: "TW"
     };
     const ubcTextEnglish = new Map();
     const ubcTextTranslations = new Map(); // language -> Map(English text -> translation), or a Promise while loading
@@ -145,7 +145,8 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
     //With AUTO, the UBC language used for a BC language that UBC does not have (English unless Chinese was chosen)
     function ubcLanguageFallback() {
         try {
-            return localStorage.getItem("UBCLanguageFallback") === "CN" ? "CN" : "EN";
+            const lang = localStorage.getItem("UBCLanguageFallback");
+            return (lang === "CN" || lang === "TW") ? lang : "EN";
         } catch {
             return "EN";
         }
@@ -247,7 +248,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
             if (setting === "AUTO") localStorage.removeItem("UBCLanguage");
             else localStorage.setItem("UBCLanguage", setting);
             if (setting === "AUTO") localStorage.setItem("UBCLanguageSync", "1");
-            if ((setting === "EN") || (setting === "CN")) localStorage.setItem("UBCLanguageSync", "0");
+            if ((setting === "EN") || (setting === "CN") || (setting === "TW")) localStorage.setItem("UBCLanguageSync", "0");
         } catch {}
         if (saveOnAccount && Player?.ExtensionSettings) {
             ubcAccountLanguageSetting = setting;
@@ -279,6 +280,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
     const UBC_LANGUAGE_NAMES = {
         EN: "English",
         CN: "中文",
+		TW: "繁體中文",
         ES: "Español"
     };
     const UBC_LOGIN_BUTTON = {
@@ -301,10 +303,10 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         }
     }
 
-    //Choices: EN, CN, ES, AUTO (synced, BC language that UBC has) or AUTO-EN / AUTO-CN (synced, BC language that UBC lacks)
+    //Choices: EN, CN, TW, ES, AUTO (synced, BC language that UBC has) or AUTO-EN / AUTO-CN / AUTO-TW (synced, BC language that UBC lacks)
     function ubcLanguageChoices() {
         if (!ubcLanguageSynced()) return UBC_LANGUAGES;
-        return UBC_LANGUAGES_FROM_BC[TranslationLanguage] ? ["AUTO", "ES"] : ["AUTO-EN", "AUTO-CN", "ES"];
+        return UBC_LANGUAGES_FROM_BC[TranslationLanguage] ? ["AUTO", "ES"] : ["AUTO-EN", "AUTO-CN", "AUTO-TW", "ES"];
     }
 
     function ubcLanguageChoiceLanguage(value) {
@@ -598,7 +600,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
     let fullseed;
     let highfame;
     let hotkeys;
-	let ifkeys;
+    let ifkeys;
     let magiccheat;
     let magictoys;
     let mapcheat;
@@ -747,6 +749,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
 
     //Locks
     const locks = ["", "MetalPadlock", "ExclusivePadlock", "IntricatePadlock", "HighSecurityPadlock", "PandoraPadlock", "MistressPadlock", "LoversPadlock", "OwnerPadlock", "TimerPadlock", "CombinationPadlock", "SafewordPadlock", "PasswordPadlock", "MistressTimerPadlock", "LoversTimerPadlock", "OwnerTimerPadlock", "TimerPasswordPadlock", "FamilyPadlock", "\u{6DEB}\u{7EB9}\u{9501}LuziPadlock", "DeviousPadlock", "Heart Padlock", "Best Friend Padlock", "Best Friend Timer Padlock"];
+    const mlocks = ["", "\u{6DEB}\u{7EB9}\u{9501}LuziPadlock", "DeviousPadlock", "Heart Padlock", "Best Friend Padlock", "Best Friend Timer Padlock"];
 
     //Senses levels
     const blindLevels = [GetBlindLevel0, GetBlindLevel1, GetBlindLevel2, GetBlindLevel3];
@@ -977,7 +980,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         autojoin = false;
         bgall = false;
         bl = 0;
-		blindness = 0;
+        blindness = 0;
         blurmode = 0;
         ccards = 30;
         cdeck = 0;
@@ -998,11 +1001,11 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         fullseed = false;
         frkeys = false;
         gl = 0;
-		hearing = 0;
+        hearing = 0;
         highfame = false;
         hotkeys = false;
         ifext = false;
-		ifkeys = false;
+        ifkeys = false;
         ifname = "Sheet";
         ifshare = false;
         ifyes = true;
@@ -1116,7 +1119,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         autojoin = data.autojoin;
         bgall = data.bgall;
         bl = data.bl;
-		blindness = data.blindness;
+        blindness = data.blindness;
         blurmode = data.blurmode;
         ccards = (data.ccards ?? 30) * 1;
         cdeck = (data.cdeck ?? 0) * 1;
@@ -1137,11 +1140,11 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         fullseed = data.fullseed;
         frkeys = data.frkeys;
         gl = (data.gaglevel ?? 0) * 1;
-		hearing = data.hearing;
+        hearing = data.hearing;
         highfame = data.highfame;
         hotkeys = data.hotkeys;
         ifext = data.ifext;
-		ifkeys = data.ifkeys;
+        ifkeys = data.ifkeys;
         ifshare = data.ifshare;
         ifyes = data.ifyes;
         layerall = data.layerall;
@@ -1330,7 +1333,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
             "frname": frname,
             "gamestable": gamestable,
             "gaglevel": gl,
-			"hearing": hearing,
+            "hearing": hearing,
             "ifext": ifext,
             "ifname": ifname,
             "ifshare": ifshare,
@@ -1382,7 +1385,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
             "fullseed": fullseed,
             "highfame": highfame,
             "hotkeys": hotkeys,
-            "ifkeys" : ifkeys,
+            "ifkeys": ifkeys,
             "magiccheat": magiccheat,
             "magictoys": magictoys,
             "mapcheat": mapcheat,
@@ -1413,8 +1416,8 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
             "notalk": notalk,
             "reaction": reaction,
             "unrestrict": unrestrict,
-			"usoft": usoft,
-			"utotal": utotal,
+            "usoft": usoft,
+            "utotal": utotal,
             "allcolor": Allcolor,
             "clothes": Clothes,
             "invisible": Invisible,
@@ -1522,7 +1525,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 if (highfame == null || highfame == undefined) highfame = false;
                 if (hotkeys == null || hotkeys == undefined) hotkeys = false;
                 if (ifext == null || ifext == undefined) ifext = false;
-				if (ifkeys == null || ifkeys == undefined) ifkeys = false;
+                if (ifkeys == null || ifkeys == undefined) ifkeys = false;
                 if (ifname == null || ifname == undefined) ifname = "Sheet";
                 if (ifshare == null || ifshare == undefined) ifshare = false;
                 if (ifyes == null || ifyes == undefined) ifyes = true;
@@ -1626,15 +1629,15 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 ini = 1;
                 UBCsettings();
                 FBCsettings();
-				if (utotal == true) usoft = true;
+                if (utotal == true) usoft = true;
                 if ((usoft == true) && (unrestrict == 0)) softUnrestrict();
                 if ((usoft == false) && (unrestrict != 0)) nosoftUnrestrict();
                 if ((utotal == true) && (unrestrict != 2)) totalUnrestrict();
                 if ((utotal == false) && (unrestrict == 2)) nototalUnrestrict();
-                installPlayerHooks(); 
+                installPlayerHooks();
                 runUBC();
 				MoanerIsLoaded = true;
-				M_MOANER_saveControls();
+                M_MOANER_saveControls();
             } catch (err) {
                 console.log(err);
             }
@@ -1788,9 +1791,9 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
             let settings = JSON.parse(localStorage.getItem(M_MOANER_moanerKey + "_" + Player.MemberNumber) || "null");
 
             if (settings === null || typeof settings !== "object" || Array.isArray(settings)) {
-			    settings = {};
+                settings = {};
             }
-      
+
             for (const setting in UBC_DEFAULT_SETTINGS) {
                 if (!Object.prototype.hasOwnProperty.call(UBC_DEFAULT_SETTINGS, setting)) {
                     continue;
@@ -1933,26 +1936,26 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         Player.UBC.ubcSettings.ListChat2 = ListChat2;
 
         let GeneralOrder = [
-	        "EnableSafeword",
-	        "OfflineLockedRestrained",
-	        "ForceFullHeight",
-	        "ItemsAffectExpressions",
-	        "DisablePickingLocksOnSelf",
-	        "DisableAutoMaid",
-	        "ShowNameInTitle",
+            "EnableSafeword",
+            "OfflineLockedRestrained",
+            "ForceFullHeight",
+            "ItemsAffectExpressions",
+            "DisablePickingLocksOnSelf",
+            "DisableAutoMaid",
+            "ShowNameInTitle",
         ];
         let generalbase = PreferenceSubscreenGeneralCheckboxes;
         let generalbyLabel = new Map(generalbase.map((setting) => [setting.label, setting]));
         let generalorderedLabels = new Set(GeneralOrder);
         let ListGeneral = [
-	        ...GeneralOrder.map((label) => {
-		        let generalsetting = generalbyLabel.get(label);
-		        if (!generalsetting) {
-		            throw new Error(`Unknown BC general preference: ${label}`);
-		        }
-		        return generalsetting;
-	        }),
-	        ...generalbase.filter((setting) => !generalorderedLabels.has(setting.label)),
+            ...GeneralOrder.map((label) => {
+                let generalsetting = generalbyLabel.get(label);
+                if (!generalsetting) {
+                    throw new Error(`Unknown BC general preference: ${label}`);
+                }
+                return generalsetting;
+            }),
+            ...generalbase.filter((setting) => !generalorderedLabels.has(setting.label)),
         ];
         Player.UBC.ubcSettings.ListGeneral = ListGeneral;
 
@@ -2486,7 +2489,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                     if (foundElement) i = menuElements[UBCPreferenceSubscreen].length;
                     if (Player.UBC.ubcSettings.talkMoan == false) Player.UBC.ubcSettings.whisperMoan = false;
                     if (Player.UBC.ubcSettings.vibeMoan == false) Player.UBC.ubcSettings.xvibeMoan = false;
-		    if (Player.UBC.ubcSettings.utotal == true) Player.UBC.ubcSettings.usoft = true;
+                    if (Player.UBC.ubcSettings.utotal == true) Player.UBC.ubcSettings.usoft = true;
                 }
             }
 
@@ -2504,7 +2507,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                     load: PreferenceSubscreenUBCSettingsLoad,
                 }
                 PreferenceSubscreenUBCSettingsLoad();
-				return false; //tells BC to keep the extension open: UBC's main settings page is now showing
+                return false; //tells BC to keep the extension open: UBC's main settings page is now showing
             }
 
             PreferenceSubscreenUBCSettingsLoad = function() {
@@ -2703,7 +2706,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                     dogsforbid = false;
                     M_MOANER_saveControls();
                 }
-				DOGSsettings();
+                DOGSsettings();
                 if ((noescape == true) && (unrestrict == 2)) {
                     Player.UBC.ubcSettings.utotal = false;
                     nototalUnrestrict();
@@ -2744,7 +2747,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 addMenuCheckbox(64, 64, UBCT("ShareCharacterInfoBackground"), "ifshare",
                     UBCT("WhenEnabledOtherUbcUsersWill"), false, 200
                 );
-				addMenuCheckbox(64, 64, UBCT("WantSeeSharedBackground"), "ifyes",
+                addMenuCheckbox(64, 64, UBCT("WantSeeSharedBackground"), "ifyes",
                     UBCT("WhenEnabledYouAccept"), false, 200
                 )
             }
@@ -2882,7 +2885,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 addMenuCheckbox(64, 64, UBCT("EnableHotkeysInFriendList"), "frkeys",
                     UBCT("TheseHotkeysAllowToGetClickable")
                 );
-				addMenuCheckbox(64, 64, UBCT("EnableHotkeysInInformationSheet"), "ifkeys",
+                addMenuCheckbox(64, 64, UBCT("EnableHotkeysInInformationSheet"), "ifkeys",
                     UBCT("TheseHotkeysAreRelatedTo")
                 );
             }
@@ -2944,7 +2947,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 } else {
                     PreferenceMessage = UBCT("PutAValidNumber");
                     return false;
-                }  
+                }
             }
 
             PreferenceSubscreenUBCMiscLoad = function() {
@@ -3045,7 +3048,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 } else {
                     PreferenceMessage = UBCT("PutAValidNumber");
                     return false;
-                }  
+                }
             }
 
             PreferenceSubscreenUBCReputationLoad = function() {
@@ -3150,7 +3153,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 } else {
                     PreferenceMessage = UBCT("PutAValidNumber");
                     return false;
-                }  
+                }
             }
 
             PreferenceSubscreenUBCSkillsLoad = function() {
@@ -3226,7 +3229,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 } else {
                     PreferenceMessage = UBCT("PutAValidNumber");
                     return false;
-                }  
+                }
             }
 
             PreferenceSubscreenUBCSpecialModesLoad = function() {
@@ -3247,7 +3250,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 addMenuCheckbox(64, 64, UBCT("ExtendSilentModeToSafeword"), "silsafe",
                     UBCT("WhenSilentModeIsEnabledYouCan"), "!Player.UBC.ubcSettings.silent", 150
                 );
-                 addMenuCheckbox(64, 64, UBCT("EnableUnrestrictSoftMode"), "usoft",
+                addMenuCheckbox(64, 64, UBCT("EnableUnrestrictSoftMode"), "usoft",
                     UBCT("EffectsOfThisModeAlsoAvailable"), "Player.UBC.ubcSettings.utotal", 150
                 );
                 addMenuCheckbox(64, 64, UBCT("EnableUnrestrictTotalMode"), "utotal",
@@ -3352,7 +3355,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 } else {
                     PreferenceMessage = UBCT("PutAValidNumber");
                     return false;
-                }  
+                }
             }
 
             PreferenceSubscreenUBCVisualEffectsLoad = function() {
@@ -3444,7 +3447,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 } else {
                     PreferenceMessage = UBCT("PutAValidNumber");
                     return false;
-                }  
+                }
             }
 
             PreferenceSubscreenUBCVisualPreferencesLoad = function() {
@@ -3654,7 +3657,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         return next(args);
     });
 
-	modApi.hookFunction('ChatAdminRun', 4, async (args, next) => {
+    modApi.hookFunction('ChatAdminRun', 4, async (args, next) => {
         TintsEffect();
         ChatAdminGameList = ["", "ClubCard", "LARP", "MagicBattle", "GGTS", "Prison"];
         ChatBlockItemList = ["ABDL", "Location", "Arousal", "Photos", "Fantasy", "Leashing", "SciFi", "Smoking"];
@@ -4195,7 +4198,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         });
     }
 
-	modApi.hookFunction("MapManager.Map.updatePlayerPerception", 4, function(args, next) {
+    modApi.hookFunction("MapManager.Map.updatePlayerPerception", 4, function(args, next) {
         const result = next(args);
         const settings = Player?.UBC?.ubcSettings;
         if (settings?.mapfull === true && typeof this?.sightMask?.fill === "function") {
@@ -4921,12 +4924,12 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
     );
 
     //Information Sheet
-	modApi.patchFunction("InformationSheetDuration", {
+    modApi.patchFunction("InformationSheetDuration", {
         "includeYears: true,": "includeYears: !Player?.UBC?.ubcSettings?.onlydays,",
         "includeMonths: true,": "includeMonths: !Player?.UBC?.ubcSettings?.onlydays,",
     });
 
-	const sharedText = (key) => `(typeof C.OnlineSharedSettings?.UBCShared?.${key} === "string" && C.OnlineSharedSettings.UBCShared.${key})`;
+    const sharedText = (key) => `(typeof C.OnlineSharedSettings?.UBCShared?.${key} === "string" && C.OnlineSharedSettings.UBCShared.${key})`;
     const sharedName = sharedText("cname");
     const sharedTitle = sharedText("ctitle");
 
@@ -4941,7 +4944,11 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
 
     modApi.hookFunction('InformationSheetOwnership', 4, (args, next) => {
         C = InformationSheetSelection;
-        const { cowner1, cowner2, cowner3 } = C.OnlineSharedSettings?.UBCShared ?? {};
+        const {
+            cowner1,
+            cowner2,
+            cowner3
+        } = C.OnlineSharedSettings?.UBCShared ?? {};
         const ownerNumber = CommonParseInt(cowner2);
         const since = CommonParseInt(cowner3);
         if (typeof cowner1 === "string" && cowner1 !== "" && CommonIsNonNegativeInteger(ownerNumber) && CommonIsNonNegativeInteger(since)) {
@@ -4949,8 +4956,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
             return ElementCreate({
                 tag: "div",
                 classList: ["information-sheet-ownership"],
-                children: [
-                    {
+                children: [{
                         tag: "p",
                         classList: ["information-sheet-owner"],
                         children: [
@@ -4958,7 +4964,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                             C.OnlineSharedSettings.UBCShared.cowner1,
                             " (" + ownerNumber.toString() + ")",
                         ],
-                    }, 
+                    },
                     TextGet("For"), " " + since + " days",
                 ],
             });
@@ -4966,7 +4972,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         return next(args);
     });
 
-    
+
     modApi.hookFunction('InformationSheetRun', 4, (args, next) => {
         if (!InformationSheetSelection) return;
         InformationSheetBackground = ifname;
@@ -4996,7 +5002,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
     modApi.patchFunction("InformationSheetTimestampTooltip", {
         "const precise = CommonFormatDurationRange(CurrentTime, start, { showFull: true });": "let precise = CommonFormatDurationRange(CurrentTime, start, { showFull: true }); if (Player?.UBC?.ubcSettings?.onlydays == true) precise = CommonFormatDurationRange(CurrentTime, start, { showFull: true, includeYears: true, includeMonths: true, includeDays: true })",
     });
-       
+
     //Introduction
     modApi.hookFunction('IntroductionJobAnyAvailable', 4, async (args, next) => {
         let ret = next(args);
@@ -5084,7 +5090,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
     });
 
     //Login
-     modApi.hookFunction('LoginClick', 4, (args, next) => {
+    modApi.hookFunction('LoginClick', 4, (args, next) => {
         setTimeout(function() {
             const {
                 X,
@@ -5405,9 +5411,9 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         const grid = document.getElementById(PreferenceSubscreenChatIDs.grid);
         if (nozebra == true) {
             if (grid) {
-	        for (const child of grid.children) {
+                for (const child of grid.children) {
                     child.style.backgroundColor = "transparent";
-	            }
+                }
             }
         }
         return result;
@@ -5419,6 +5425,63 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
             "const checkboxElements = PreferenceSubscreenChatCheckboxes.map((checkbox) => {": "let List1 = PreferenceSubscreenChatCheckboxes; if (Player.UBC.ubcSettings.alfaprf == true) List1 = Player.UBC.ubcSettings.ListChat1; const checkboxElements = List1.map((checkbox) => {",
         }
     );
+
+    const GRID = "preference-extensions-grid";
+    const MENU = "preference-subscreen-menu";
+    const IDS = ["er-ext-prev", "er-ext-page", "er-ext-next"];
+    let page = 0;
+    /** @param {HTMLElement} b @param {boolean} hide */
+    const hide = (b, hide) => {
+        b.toggleAttribute("hidden", hide);
+        b.style.display = hide ? "none" : "";
+    };
+    /**
+     * How many buttons the grid shows at once: its rows times its columns (3 x 7 on R134). Read with every button
+     * hidden, since a 22nd button adds a column the browser would count too.
+     * @param {HTMLElement} grid @param {HTMLElement[]} buttons
+     */
+    const perPage = (grid, buttons) => {
+        buttons.forEach((b) => hide(b, true));
+        const cs = getComputedStyle(grid);
+        const tracks = ( /** @type {string} */ s) => (s && s !== "none" ? s.trim().split(/\s+/).length : 0);
+        const n = tracks(cs.gridTemplateRows) * tracks(cs.gridTemplateColumns);
+        return n > 0 ? n : 21;
+    };
+    const paginate = () => {
+        for (const id of IDS) document.getElementById(id)?.remove();
+        const grid = document.getElementById(GRID);
+        const menu = document.getElementById(MENU);
+        if (!grid || !menu) return;
+        const buttons = /** @type {HTMLElement[]} */ (Array.from(grid.children));
+        const size = perPage(grid, buttons);
+        // Only a grid that runs sideways past its columns needs pages; one that already fits (or scrolls down) is left alone.
+        if (buttons.length <= size || getComputedStyle(grid).gridAutoFlow.indexOf("column") < 0) {
+            buttons.forEach((b) => hide(b, false));
+            return;
+        }
+        const pages = Math.ceil(buttons.length / size);
+        const label = document.createElement("span");
+        const show = ( /** @type {number} */ p) => {
+            page = ((p % pages) + pages) % pages;
+            buttons.forEach((b, i) => hide(b, Math.floor(i / size) !== page));
+            label.textContent = `${page + 1}/${pages}`;
+            grid.scrollLeft = 0;
+        };
+        /** @param {string} id @param {string} image @param {string} tip @param {number} step */
+        const arrow = (id, image, tip, step) =>
+            window.ElementButton.Create(id, () => show(page + step), {
+                image,
+                tooltip: tip,
+                tooltipPosition: "bottom"
+            });
+        const prev = arrow(IDS[0], "Icons/Prev.png", "Previous page", -1);
+        const next = arrow(IDS[2], "Icons/Next.png", "Next page", 1);
+        label.id = IDS[1];
+        label.style.cssText = "align-self: center; padding: 0 0.5em; color: black; white-space: nowrap; font-size: 1.2em;";
+        // The menu runs right to left from Exit: this reads "< 1/2 >" then Exit.
+        menu.append(next, label, prev);
+        show(page);
+    };
 
     modApi.hookFunction('PreferenceSubscreenExtensionsLoad', 4, async (args, next) => {
         UBCrpsk();
@@ -5452,7 +5515,10 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 Player.UBC.ubcSettings.mission = mission;
             }
         }
-        return next(args);
+        page = 0;
+        const ret = next(args);
+        paginate();
+        return ret;
     });
 
     modApi.patchFunction(
@@ -5468,10 +5534,10 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         const grid = document.getElementById(PreferenceSubscreenGenderIDs.grid);
         if (nozebra == true) {
             if (grid) {
-	        for (const child of grid.children) {
+                for (const child of grid.children) {
                     child.style.backgroundColor = "transparent";
-	            }  
-			}
+                }
+            }
         }
         return result;
     });
@@ -5488,16 +5554,16 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         }
     );
 
-   modApi.hookFunction('PreferenceSubscreenGraphicsLoad', 5, async (args, next) => {
+    modApi.hookFunction('PreferenceSubscreenGraphicsLoad', 5, async (args, next) => {
         PreferenceBackground = "Sheet";
         if (ifext == true) PreferenceBackground = ifname;
         const result = next(args);
         const grid = document.getElementById(PreferenceSubscreenGraphicsIDs.grid);
         if (nozebra == true) {
             if (grid) {
-	        for (const child of grid.children) {
+                for (const child of grid.children) {
                     child.style.backgroundColor = "transparent";
-	            }
+                }
             }
         }
         return result;
@@ -5543,14 +5609,14 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         const grid = document.getElementById(PreferenceSubscreenImmersionIDs.grid);
         if (nozebra == true) {
             if (grid) {
-	        for (const child of grid.children) {
+                for (const child of grid.children) {
                     child.style.backgroundColor = "transparent";
-	            }
+                }
             }
         }
         if (alfaprf == true) {
             const [sensDepDropdown, lockTimerLimitDropdown] =
-                grid?.querySelectorAll(":scope > .preference-settings-dropdown") ?? [];
+            grid?.querySelectorAll(":scope > .preference-settings-dropdown") ?? [];
             if (sensDepDropdown && lockTimerLimitDropdown) {
                 grid.insertBefore(lockTimerLimitDropdown, sensDepDropdown);
             }
@@ -5602,9 +5668,9 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         const grid = document.getElementById(PreferenceSubscreenOnlineIDs.grid);
         if (nozebra == true) {
             if (grid) {
-	        for (const child of grid.children) {
+                for (const child of grid.children) {
                     child.style.backgroundColor = "transparent";
-	            }
+                }
             }
         }
         setTimeout(() => {
@@ -5812,7 +5878,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         return next(args);
     });
 
-	modApi.hookFunction('ChatBlockItemRun', 4, async (args, next) => {
+    modApi.hookFunction('ChatBlockItemRun', 4, async (args, next) => {
         TintsEffect();
         return next(args);
     });
@@ -6418,14 +6484,14 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         let ChatCreateBackgroundList = BackgroundsGenerateList(BackgroundsTagList);
     }
 
-	function randomBackgroundName() {
+    function randomBackgroundName() {
         return randomFrom(BackgroundsList).Name;
     }
 
     function randomFrom(list) {
         return list[Math.floor(Math.random() * list.length)];
     }
-	
+
     function updateBackground(ChatCreateBackgroundSelect) {
         let UpdatedRoom = {
             Name: ChatRoomData.Name,
@@ -8234,7 +8300,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         return deafLevel;
     }
 
-	//Information Sheet
+    //Information Sheet
     let informationSheetUnloaded = false;
     modApi.hookFunction("InformationSheetUnload", 4, (args, next) => {
         informationSheetUnloaded = true;
@@ -8244,7 +8310,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         informationSheetUnloaded = false;
         return next(args);
     });
-    window.InformationSheetKeyDown = function (event) {
+    window.InformationSheetKeyDown = function(event) {
         if (!ifkeys || informationSheetUnloaded) return;
         if (ifkeys == true) {
             if (event.code === "KeyB") {
@@ -8268,7 +8334,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
             }
             if (event.code === "KeyR") {
                 if (BackgroundsList != undefined) {
-					let name = randomBackgroundName();
+                    let name = randomBackgroundName();
                     ifname = name;
                     M_MOANER_saveControls();
                     ServerAccountUpdate.QueueData({
@@ -8289,11 +8355,11 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                     }
                     CommonSetScreen("Character", "InformationSheet");
                 });
-            }        
+            }
             return false;
         }
     }
-	
+
     //Locks
     function ExclusivePadlock() {
         setTimeout(function() {
@@ -8481,7 +8547,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
     }
 
     //Pandora Infiltration
-	async function AltPrepareMission() {
+    async function AltPrepareMission() {
         let lastMission = InfiltrationMissionState?.Mission ?? "";
         let Mision;
         if (mission == "") Mission = /** @type {InfiltrationMissionType} */ (CommonRandomItemFromList(lastMission, InfiltrationMissionType));
@@ -8494,37 +8560,37 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         let state;
         if (Mission === "Rescue" || Mission === "Kidnap") {
             state = {
-	            Mission,
-		        Difficulty: 0,
-		        Target: "NPC",
-		        Name: CharacterGenerateRandomName(),
-		        PrivateRoom: false,
-		        Found: false,
-	        };
-	    } else if (Mission === "Retrieve" || Mission === "Steal") {
+                Mission,
+                Difficulty: 0,
+                Target: "NPC",
+                Name: CharacterGenerateRandomName(),
+                PrivateRoom: false,
+                Found: false,
+            };
+        } else if (Mission === "Retrieve" || Mission === "Steal") {
             let PreviousTarget = InfiltrationMissionState && "Target" in InfiltrationMissionState ? InfiltrationMissionState.Target : "";
-	        if (PreviousTarget === "NPC") PreviousTarget = "";
-	        const Target = /** @type {InfiltrationObjectListType} */ (CommonRandomItemFromList(PreviousTarget, InfiltrationObjectList));
-	        state = {
-	            Mission,
-		        Difficulty: 0,
-		        Target,
-		        Name: DialogFind(InfiltrationSupervisor, "Object" + Target),
-		        Found: false,
-	        };
-	    } else {
+            if (PreviousTarget === "NPC") PreviousTarget = "";
+            const Target = /** @type {InfiltrationObjectListType} */ (CommonRandomItemFromList(PreviousTarget, InfiltrationObjectList));
             state = {
-	            Mission,
-		        Difficulty: 0,
-		        Found: false,
-	        };
-	    }
-	    InfiltrationMissionState = state;
-	    InfiltrationSupervisor.Stage = state.Mission;
-	    InfiltrationSupervisor.CurrentDialog = DialogFind(InfiltrationSupervisor, state.Mission + "Intro");
-	    if ("Name" in state) {
-	        InfiltrationSupervisor.CurrentDialog = InfiltrationSupervisor.CurrentDialog.replace("TargetName", state.Name);
-	    }
+                Mission,
+                Difficulty: 0,
+                Target,
+                Name: DialogFind(InfiltrationSupervisor, "Object" + Target),
+                Found: false,
+            };
+        } else {
+            state = {
+                Mission,
+                Difficulty: 0,
+                Found: false,
+            };
+        }
+        InfiltrationMissionState = state;
+        InfiltrationSupervisor.Stage = state.Mission;
+        InfiltrationSupervisor.CurrentDialog = DialogFind(InfiltrationSupervisor, state.Mission + "Intro");
+        if ("Name" in state) {
+            InfiltrationSupervisor.CurrentDialog = InfiltrationSupervisor.CurrentDialog.replace("TargetName", state.Name);
+        }
         mission = "";
         M_MOANER_saveControls();
     }
@@ -8622,7 +8688,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                             });
                             if (unrestrict == 2) {
                                 Player.UBC.ubcSettings.utotal = false;
-								nototalUnrestrict();             
+                                nototalUnrestrict();
                             }
                         } else {
                             Player.UBC.ubcSettings.noescape = false;
@@ -9709,7 +9775,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         if (CellOpenTimer == null) CellOpenTimer = 0;
     }
 
-    //Unrestrict and forced effects   
+    //Unrestrict and forced effects
     function installPlayerHooks() {
         if (playerHooksInstalled) return;
         playerHooksInstalled = true;
@@ -9717,7 +9783,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         const total = (name, value) => modApi.hookFunction(name, 10, (args, next) => (unrestrict == 2) ? value : next(args));
         total("Player.CanInteract", true);
         total("Player.CanTalk", true);
-        total("Player.CanChangeOwnClothes", true); 
+        total("Player.CanChangeOwnClothes", true);
         total("Player.IsPlugged", false);
         total("Player.IsVulvaChaste", false);
         modApi.hookFunction("DialogHasKey", 10, (args, next) => {
@@ -9738,21 +9804,21 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
 
     function nosoftUnrestrict() {
         unrestrict = 0;
-        Player.GameplaySettings.BlindDisableExamine = true;  
+        Player.GameplaySettings.BlindDisableExamine = true;
         const itemsToDelete = [
-	    ["BountySuitcase", "ItemMisc"],
-	    ["BountySuitcaseEmpty", "ItemMisc"],
-	    ["ClubSlaveCollar", "ItemNeck"],
-	    ["FourLimbsShackles", "ItemArms"],
-	    ["MilkCan", "ItemDevices"],
-	    ["SlaveCollar", "ItemNeck"],
-	    ["WaterCell", "ItemDevices"],
-	    ["WoodenMaidTray", "ItemMisc"],
-	    ["WoodenMaidTrayFull", "ItemMisc"],
-	    ["WoodenPaddle", "ItemMisc"],
+            ["BountySuitcase", "ItemMisc"],
+            ["BountySuitcaseEmpty", "ItemMisc"],
+            ["ClubSlaveCollar", "ItemNeck"],
+            ["FourLimbsShackles", "ItemArms"],
+            ["MilkCan", "ItemDevices"],
+            ["SlaveCollar", "ItemNeck"],
+            ["WaterCell", "ItemDevices"],
+            ["WoodenMaidTray", "ItemMisc"],
+            ["WoodenMaidTrayFull", "ItemMisc"],
+            ["WoodenPaddle", "ItemMisc"],
         ];
         for (const [name, group] of itemsToDelete) {
-	    InventoryDelete(Player, name, group, false);
+            InventoryDelete(Player, name, group, false);
         }
         ServerPlayerInventorySync();
     }
@@ -9765,19 +9831,19 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         unrestrict = 1;
         Player.GameplaySettings.BlindDisableExamine = false;
         const itemsToAdd = [
-	    ["BountySuitcase", "ItemMisc"],
-	    ["BountySuitcaseEmpty", "ItemMisc"],
-	    ["ClubSlaveCollar", "ItemNeck"],
-	    ["FourLimbsShackles", "ItemArms"],
-	    ["MilkCan", "ItemDevices"],
-	    ["SlaveCollar", "ItemNeck"],
-	    ["WaterCell", "ItemDevices"],
-	    ["WoodenMaidTray", "ItemMisc"],
-	    ["WoodenMaidTrayFull", "ItemMisc"],
-	    ["WoodenPaddle", "ItemMisc"],
+            ["BountySuitcase", "ItemMisc"],
+            ["BountySuitcaseEmpty", "ItemMisc"],
+            ["ClubSlaveCollar", "ItemNeck"],
+            ["FourLimbsShackles", "ItemArms"],
+            ["MilkCan", "ItemDevices"],
+            ["SlaveCollar", "ItemNeck"],
+            ["WaterCell", "ItemDevices"],
+            ["WoodenMaidTray", "ItemMisc"],
+            ["WoodenMaidTrayFull", "ItemMisc"],
+            ["WoodenPaddle", "ItemMisc"],
         ];
         for (const [name, group] of itemsToAdd) {
-	    InventoryAdd(Player, name, group, false);
+            InventoryAdd(Player, name, group, false);
         }
         ServerPlayerInventorySync();
         Player.Inventory.forEach(item => item.Asset.Enable = true);
@@ -9803,7 +9869,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
     function totalUnrestrict() {
         softUnrestrict();
         usoft = true;
-        unrestrict = 2;   
+        unrestrict = 2;
     }
 
     //Vision
@@ -10615,7 +10681,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         }
     }
 
-	function AltWardrobeSaveSelectedOutfit() {
+    function AltWardrobeSaveSelectedOutfit() {
         if (!Wardrobe.selectedCharacter || WardrobeSelection < 0) return;
         WardrobeSetActionPreview("Save", true);
         Wardrobe.previewLocked = true;
@@ -12218,7 +12284,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
         }
     }])
 
-	CommandCombine([{
+    CommandCombine([{
         Tag: 'boost',
         get Description() {
             return UBCT("CommandBoost");
@@ -12249,7 +12315,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
             }
         }
     }]);
-   
+
     CommandCombine([{
         Tag: 'btalk',
         get Description() {
@@ -13570,7 +13636,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                                         if (lk == 18) target.Appearance[A].Property.LockedBy = "\u{6DEB}\u{7EB9}\u{9501}LuziPadlock";
                                         if (lk == 19) {
                                             target.Appearance[A].Property.LockedBy = "ExclusivePadlock";
-											target.Appearance[A].Property.HonestLock = "Honest Lock";
+                                            target.Appearance[A].Property.LockMessage = "\u200B\u200C\u200C\u200C\u200C\u200B\u200C\u200C\u200B\u200B\u200C\u200B\u200B\u200B\u200C\u200B\u200B\u200C\u200C\u200B\u200C\u200B\u200B\u200C\u200B\u200C\u200C\u200C\u200B\u200B\u200C\u200C\u200B\u200C\u200B\u200B\u200B\u200C\u200B\u200B\u200B\u200C\u200C\u200B\u200B\u200C\u200B\u200C\u200B\u200C\u200C\u200C\u200B\u200C\u200C\u200B\u200B\u200C\u200C\u200B\u200C\u200B\u200B\u200C\u200B\u200C\u200C\u200B\u200C\u200C\u200C\u200C\u200B\u200C\u200C\u200C\u200B\u200C\u200B\u200C\u200B\u200C\u200C\u200C\u200B\u200B\u200C\u200C\u200B\u200C\u200B\u200C\u200B\u200B\u200B\u200B\u200B\u200C\u200C\u200B\u200B\u200B\u200B\u200C\u200B\u200C\u200C\u200B\u200B\u200C\u200B\u200B\u200B\u200C\u200C\u200B\u200C\u200C\u200B\u200B\u200B\u200C\u200C\u200B\u200C\u200C\u200C\u200C\u200B\u200C\u200C\u200B\u200B\u200B\u200C\u200C\u200B\u200C\u200C\u200B\u200C\u200B\u200C\u200C\u200B\u200B\u200C\u200B\u200B\u200B\u200C\u200B\u200B\u200B\u200C\u200C\u200C\u200B\u200C\u200B\u200B\u200C\u200C\u200C\u200B\u200C\u200B\u200B\u200B\u200C\u200C\u200C\u200B\u200B\u200C\u200B\u200B\u200C\u200C\u200C\u200B\u200C\u200B\u200C\u200B\u200C\u200C\u200B\u200B\u200C\u200B\u200C\u200B\u200C\u200C\u200C\u200C\u200C\u200B\u200C"
                                             target.Appearance[A].Property.IsDeviousLock = true;
                                         }
                                         if (lk == 20) {
@@ -13628,9 +13694,11 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
             MapManager.OnMapDataUpdated();
             ServerSend("ChatRoomMapData", mapData);
             const status = fogEnabled ? UBCT("Disabled") : UBCT("Enabled");
-            infomsg(UBCT("FogInCurrentMappedRoomIsNoVisible", { status }));
+            infomsg(UBCT("FogInCurrentMappedRoomIsNoVisible", {
+                status
+            }));
         }
-    }])  
+    }])
 
     CommandCombine([{
         Tag: 'mapkeys',
@@ -15664,24 +15732,24 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 let stringdevious1 = args;
                 let stringdevious2 = stringdevious1.split(/[ ,]+/);
                 let ltd = stringdevious2[0];
-                let acd = stringdevious2[1];
-				let bcd = stringdevious2[2];
+                let tmt = stringdevious2[1];
+                let acd = stringdevious2[2];
                 if ((!CommonIsNumeric(ltd)) && (ltd == "?")) {
                     let Result = [];
                     let Roll = Math.floor(Math.random() * 720) + 1;
                     Result.push(Roll);
                     ltd = Result;
                 }
-                if ((ltd > -1) && (acd > -1) && (acd < 2) && (bcd > -1) && (bcd < 2)) {
+                if ((ltd > -1) && (tmt > -1) && (tmt < 2) && (acd > -1) && (acd < 2)) {
                     let anticheat1 = "";
-					let anticheat2 = "";
                     let mn = Player.MemberNumber;
+                    let timer = "";
                     let unlock = "";
                     if (ltd == 0) unlock = undefined;
+                    if (tmt == 0) timer = "real-time";
+                    if (tmt == 1) timer = "online";
                     if (acd == 0) anticheat1 = false;
                     if (acd == 1) anticheat1 = true;
-					if (bcd == 0) anticheat2 = false;
-                    if (bcd == 1) anticheat2 = true;
                     let devious = 0;
                     let DOGS = Player.ExtensionSettings.DOGS;
                     if (DOGS) {
@@ -15703,14 +15771,12 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                                     let value = {
                                         item: q,
                                         owner: mn,
-                                        lockTag: "Honest Lock",
                                         baseLock: "ExclusivePadlock",
                                         minimumRole: 0,
                                         memberNumbers: [],
                                         note: "",
                                         preventCheatCommands: anticheat1,
-                                        preventCheatButtons: anticheat2,
-                                        unlockTime: unlock,
+                                        unlockTimer: {type: timer, unlockAt: unlock}
                                     };
                                     DOGSdata.deviousPadlock.itemGroups[Group] = value;
                                 }
@@ -17679,7 +17745,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 .catch(error => {
                     console.error("ULTRAbc: could not copy export code", error);
                     infomsg("ULTRAbc: could not copy export code; check browser permissions.");
-            });
+                });
         }
     }])
 
@@ -17722,7 +17788,7 @@ var bcModSDK=function(){"use strict";const o="1.2.0";function e(o){alert("Mod ER
                 const groupName = item?.Asset?.Group?.Name;
                 if (!groupName || groupName === "BodyStyle") continue;
                 if (item.Asset.Group.Category === "Appearance" && item.Asset.Group.AllowNone &&
-        !echolevel2.includes(groupName)) {
+                    !echolevel2.includes(groupName)) {
                     InventoryRemove(C, groupName);
                 }
             }
