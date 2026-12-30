@@ -343,15 +343,15 @@ When enabled, maximum 5 words by message or whisper, and you can't use words wit
 Forced gagtalk/whisper (0-11):
 强制口塞说话/耳语（0-11）:
 Input a number between 0 and 11 to select a 'permanent' forced level: 0 Disabled feature - 1 Almost no gag - 2 Very light gag - 3 Light gag - 4 Easy gag - 5 Normal gag - 6 Medium gag - 7 Heavy gag - 8 Better heavy gag - 9 Very heavy gag - 10 Total gag - 11 Baby talk. If you are really gagged, your choice can only increase the effect, not decrease it. To only once gagtalk, use the /gtalk command. To talk only once like a baby, use /btalk. See also the RGL button.
-输入 0 到 11 之间的数字来选择一个'永久'强制等级：0 禁用功能 - 1 几乎无口塞 - 2 非常轻度口塞 - 3 轻度口塞 - 4 简单口塞 - 5 普通口塞 - 6 中等口塞 - 7 重度口塞 - 8 更重口塞 - 9 非常重度口塞 - 10 完全口塞 - 11 婴儿语。如果你真的被口塞住，你的选择只能增加效果，不能减少它。要暂时使用口塞说话，使用 /gtalk 命令。要暂时像婴儿一样说话，使用 /btalk。另见 RGL 按钮。
+输入 0 到 11 之间的数字来选择一个'永久'强制等级：0 禁用功能 - 1 几乎无口塞      2 非常轻度口塞 - 3 轻度口塞         4 简单口塞 - 5 普通口塞                 6 中等口塞 - 7 重度口塞                8 更重口塞 - 9 非常重度口塞         10 完全口塞 - 11 婴儿语。            如果你真的被口塞住，你的选择只能增加效果，不能减少它。要暂时使用口塞说话，使用 /gtalk 命令。要暂时像婴儿一样说话，使用 /btalk。另见 RGL 按钮。 
 Forced hearing mode (0-6):
 强制听觉模式（0-6）:
 Input a number between 1 and 6 to select one of these forced 'permanent' hearing modes, ignoring your real state: 1 No deafness - 2 Light deafness -  3 Normal deafness - 4 Heavy deafness  - 5 Very heavy deafness - 6 Total deafness. Value 0 disables this forced mode.
-输入 1 到 6 之间的数字来选择以下强制的'永久'听觉模式之一，忽略你的实际状态：1 无耳聋 - 2 轻度耳聋 - 3 普通耳聋 - 4 重度耳聋 - 5 非常重度耳聋 - 6 完全耳聋。设为 0 可禁用此强制模式。
+输入 1 到 6 之间的数字来选择以下强制的'永久'听觉模式之一，忽略你的实际状态：                                                     1 无耳聋 - 2 轻度耳聋 - 3 普通耳聋 4 重度耳聋 - 5 非常重度耳聋         6 完全耳聋。                                 设为 0 可禁用此强制模式。
 Forced stuttering level (0-4):
 强制结巴等级（0-4）:
 Input a number between 0 and 4 to select one of these forced 'permanent' stuttering levels to talk or whisper: 0 No stuttering - 1 Light stuttering - 2 Normal stuttering - 3 Heavy stuttering  - 4 Total stuttering. Note that if you are vibed, your choice can only increase the effect, not decrease it. If you want to only once talk with a specific stuttering level, use the /stalk command after having selected here 0 (no stuttering).
-输入 0 到 4 之间的数字来选择以下强制的'永久'说话或耳语结巴等级之一：0 无结巴 - 1 轻度结巴 - 2 普通结巴 - 3 重度结巴 - 4 完全结巴。注意如果你被振动器影响，你的选择只能增加效果，不能减少它。如果你只想暂时使用特定结巴等级说话，请在这里选择 0（无结巴），然后使用 /stalk 命令。
+输入 0 到 4 之间的数字来选择以下强制的'永久'说话或耳语结巴等级之一：             0 无结巴 - 1 轻度结巴 - 2 普通结巴 3 重度结巴 - 4 完全结巴。              注意如果你被振动器影响，你的选择只能增加效果，不能减少它。如果你只想暂时使用特定结巴等级说话，请在这里选择 0（无结巴），然后使用 /stalk 命令。
 When enabled, you can't use normal whispers. Only OOC and emote whispers are possible. This option is not available when a similar BCX rule is detected as active. In this case, UBC will apply the BCX whisper restrictions, but will not send public messages or add entries to the behaviour log if you try to whisper when it is not allowed.
 启用后，你无法使用普通耳语。只能使用 OOC 和表情耳语。当检测到类似的 BCX 规则处于活动状态时，此选项不可用。在这种情况下，UBC 将应用 BCX 耳语限制，但如果你在不允许时尝试耳语，不会发送公共消息或向行为日志添加条目。
 Enable no-whisper mode:
@@ -363,11 +363,11 @@ Disable BC pinky arousal overlay:
 Forced blindness mode (0-4):
 强制失明模式（0-4）:
 Input a number between 1 and 4 to select one of these forced 'permanent' blindness modes, ignoring your real state: 1 No blindness - 2 Light blindness -  3 Normal blindness - 4 Heavy blindness. Value 0 disables this forced mode.
-输入 1 到 4 之间的数字来选择以下强制的'永久'失明模式之一，忽略你的实际状态：1 无失明 - 2 轻度失明 - 3 普通失明 - 4 重度失明。设为 0 可禁用此强制模式。
+输入 1 到 4 之间的数字来选择以下强制的'永久'失明模式之一，忽略你的实际状态：1  无失明  - 2 轻度失明                  3 普通失明 - 4 重度失明。           设为 0 可禁用此强制模式。
 Forced blurry vision (0-5):
 强制模糊视觉（0-5）:
 Input a number between 1 and 5 to select one of these forced 'permanent' blurry vision modes, ignoring your real state: 1 No blurry vision - 2 Light blurry vision -  3 Normal blurry vision - 4 Heavy blurry version - 5 Total blurry vision. Value 0 disables this forced mode.
-输入 1 到 5 之间的数字来选择以下强制的'永久'模糊视觉模式之一，忽略你的实际状态：1 无模糊视觉 - 2 轻度模糊视觉 - 3 普通模糊视觉 - 4 重度模糊视觉 - 5 完全模糊视觉。设为 0 可禁用此强制模式。
+输入 1 到 5 之间的数字来选择以下强制的'永久'模糊视觉模式之一，忽略你的实际状态：1 无模糊视觉                        2 轻度模糊视觉 - 3 普通模糊视觉    4 重度模糊视觉                             5 完全模糊视觉。                            设为 0 可禁用此强制模式。
 Fully disable all UBC tint settings:
 完全禁用所有 UBC 色调设置：
 If you check this setting, all UBC tint settings (level, color, MBS) will be fully disabled. However, a full relog is required to restore the original or themed colors on the MBS screens.
@@ -919,7 +919,7 @@ poofs away.
 (pose) (target): changes the pose of any player.
 （姿势）（目标）：更改任何玩家的姿势。
 The pose2 command must be followed by a pose and optionally a target.\n \nAvailable poses:\narmsfree, belly, boxtied, cuffed, elbowtied,\nkneel1, kneel2, legsclosed, legsopen, pet,\nspreadarms1, spreadarms2, spreadeagle1\nspreadeagle2, spreadlegs, stand, suspension,\ntapedhands. Only on yourself: exercise, jump.\nUse <b>/pose2 reset</b> (target) to back to neutral pose.\nIf WCE is enabled, use <b>/pose baseupper</b> only on yourself when /pose2 reset fails.
-roleplay 命令必须包含一个角色。\n你将能够在你的个人资料中查看变化。\n \n可用角色：\nclubmistress（俱乐部女主人）、clubslave（俱乐部奴隶）、\ndoctor（医生）、escapedpatient（逃跑病人）、\nheadmaid（女仆长）、kidnapper（绑架者）、maid（女仆）、\nmagician（魔术师）、magus（法师）、\nmasterkidnapper（绑架头目）、mistress（女主人）、\nnurse（护士）、oracle（先知）、patient（病人）、\npermanentpatient（永久病人）、sage（圣人）、\nsorcerer（术士）、warlock（男巫）、witch（女巫）、\nwizard（巫师）。\n小心 clubslave，你将被迫完成契约。escapedpatient 也有类似的警告。
+pose2 命令后必须跟一个姿势，还可以加上目标。\n \n可用姿势：\narmsfree, belly, boxtied, cuffed, elbowtied,\nkneel1, kneel2, legsclosed, legsopen, pet,\nspreadarms1, spreadarms2, spreadeagle1\nspreadeagle2, spreadlegs, stand, suspension,\ntapedhands。仅限自己使用：exercise, jump。\n使用 <b>/pose2 reset</b>（目标）恢复自然姿势。\n如果启用了 WCE，当 /pose2 reset 无效时，可仅对自己使用 <b>/pose baseupper</b>。
 {tmpname} relaxes {pronoun3} arms.
 {tmpname} 放松了{pronoun3}手臂。
 {tmpname} relaxes on {pronoun3} belly.
@@ -1163,7 +1163,7 @@ The settings of your Techno Helmet have been modified.
 The uhelp is organized into categories. Use <b>/uhelp</b> (category). List of categories:\n<b>admin</b> = commands only for chat room admins.\n<b>bondage</b> = commands related to bondage.\n<b>character</b> = commands related to your character.\n<b>chat</b> = commands with extra features in chat room.\n<b>clothing</b> = commands related to the clothes.\n<b>escape</b> = commands related to escape.\n<b>fun</b> = commands related to fun, pain and pleasure.\n<b>info</b> = commands that give infos.\n<b>maps</b> = commands related to hybrid and map rooms.\n<b>misc</b> = help, info, login and Ulist commands.\n<b>settings</b> = commands to customize ULTRAbc.\n<b>talking</b> = commands related to talking.\n<b>visual</b> = commands related to animations and background.\n<b>zones</b> = commands related to game zones.\nSeveral commands require or allow to specify a target. It can be a real name, a nickname or a member number.\nVisit also our <a href='https://github.com/tetris245/ULTRAbc/wiki' target='_blank'>Wiki</a> and join our <a href='https://steamcommunity.com/groups/ULTRAbc' target='_blank'>Steam community</a>
 uhelp 按类别组织。使用 <b>/uhelp</b> （类别）。类别列表：\n<b>admin</b> = 仅限聊天室管理员的命令。\n<b>bondage</b> = 与束缚相关的命令。\n<b>character</b> = 与你的角色相关的命令。\n<b>chat</b> = 在聊天室中具有额外功能的命令。\n<b>clothing</b> = 与服装相关的命令。\n<b>escape</b> = 与逃脱相关的命令。\n<b>fun</b> = 与乐趣、痛苦和愉悦相关的命令。\n<b>info</b> = commands that give infos.\n<b>maps</b> = 与混合房间和地图房间相关的命令。\n<b>misc</b> = 帮助、信息、登录和 Ulist 命令。\n<b>settings</b> = 自定义 ULTRAbc 的命令。\n<b>talking</b> = 与说话相关的命令。\n<b>visual</b> = 与动画和背景相关的命令。\n<b>zones</b> = 与游戏区域相关的命令。\n某些命令需要或允许指定目标。它可以是真名、昵称或成员编号。\n也请访问我们的 <a href='https://github.com/tetris245/ULTRAbc/wiki' target='_blank'>Wiki</a> 并加入我们的 <a href='https://steamcommunity.com/groups/ULTRAbc' target='_blank'>Steam 社区</a>
 Admin commands\n<b>/autokick</b> = toggles on auto kick for 0 day old accounts.\n<b>/bg1</b> (number) = uses a Bondage College/Teacher background as custom background. /bg1 to get the list.\n<b>/bg2</b> (number) = uses a Bondage Brawl background as standard background. /bg2 to get the list.
-管理员命令\n<b>/autokick</b> = 切换自动踢出 0 天账户。\n<b>/bg1</b> = 在选择屏幕中添加隐藏背景。\n<b>/bg1</b> （数字）= 使用 Bondage College/Teacher 背景作为自定义背景。使用 /bg1 获取列表。\n<b>/bg2</b> （数字）= 使用 Bondage Brawl 背景作为标准背景。使用 /bg2 获取列表。
+管理员命令\n<b>/autokick</b> = 切换自动踢出 0 天账户。\n<b>/bg1</b> （数字）= 使用 Bondage College/Teacher 背景作为自定义背景。使用 /bg1 获取列表。\n<b>/bg2</b> （数字）= 使用 Bondage Brawl 背景作为标准背景。使用 /bg2 获取列表。
 Bondage commands - * = more info when using\n<b>/autoheart</b> = puts/configures heart locks on yourself. *\n<b>/hint</b> (target) (hint) = adds or changes a hint for all current locks with password.\n<b>/lock</b> = adds locks on all lockable items. *\n<b>/outfit</b> = restores/saves/loads outfit (including restraints). *\n<b>/pet</b> (target) = becomes a fully restrained pet.\n<b>/randomize</b> (target) = naked + underwear + clothes + restrain commands.\n<b>/restrain</b> (target) = adds random restraints.\n<b>/setdevious</b> = configures all your current devious locks. *\n<b>/solidity</b> (value) (target) = changes the solidity of most current bindings. Value must be between 1 and 99.\n<b>/spin</b> (target) (option) = access to any (hidden) wheel. *\n<b>/weaken</b> = weakens all your skills for one hour.
 束缚命令 - * = 使用时获取更多信息\n<b>/autoheart</b> = puts/configures heart locks on yourself. *\n<b>/hint</b> （目标）（提示）= 为所有带密码的锁添加或更改提示。\n<b>/lock</b> = 为所有可锁定物品添加锁。*\n<b>/outfit</b> = 恢复/保存/加载服装（包括束缚）。*\n<b>/pet</b> （目标）= 成为完全受束缚的宠物。\n<b>/randomize</b> （目标）= 裸体 + 内衣 + 服装 + 束缚命令。\n<b>/restrain</b> （目标）= 添加随机束缚。\n<b>/setdevious</b> = configures all your current devious locks. *\n<b>/solidity</b> （数值）（目标）= 更改当前大多数束缚的坚固度。数值必须在 1 到 99 之间。\n<b>/spin</b> （目标）（选项）= 访问任何命运之轮，即使隐藏的。*\n<b>/weaken</b> = 削弱你所有的技能一小时。
 Character commands - * = more info when using\n<b>/cname</b> (custom name) = creates a custom name. *\n<b>/cowner</b> (member number) (owning days) (owner name) = sets a custom owner. *\n<b>/ctitle</b> (custom title) = creates a custom title. *\n<b>/difficulty</b> (number) = changes game difficulty. *\n<b>/maxstatistics</b> = gives max statistics.\n<b>/permission</b> (number) = changes your item permission *\n<b>/resetinventory</b> = erases your inventory.\n<b>/resetnickname</b> = erases your nickname.\n<b>/roleplay</b> (rolehere) = starts a role. *\n<b>/rolequit</b> (role or clubarea here) = ceases to play a role. *\n<b>/title1</b> (newtitlehere) = chooses a new title (from A to D). *\n<b>/title2</b> (newtitlehere) = chooses a new title (from E to K). *\n<b>/title3</b> (newtitlehere) = chooses a new title (from L to Q). *\n<b>/title4</b> (newtitlehere) = chooses a new title (from R to Z). *
@@ -1182,8 +1182,8 @@ Maps commands - * = more info when using\n<b>/mapfog</b> = toggles fog in curren
 地图命令 - * = 使用时获取更多信息\n<b>/mapfog</b> = 切换当前地图房间的战争迷雾。\n<b>/mapkeys</b> （钥匙编号）（动作）= 为当前地图房间找到或失去所有钥匙或特定钥匙。*\n<b>/maproom</b> = 提供当前地图中玩家的信息。\n<b>/mapx</b> （X 坐标）= 更改你在地图中的 X 坐标。\n<b>/mapy</b> （Y 坐标）= 更改你在地图中的 Y 坐标。\n<b>/mapz</b> （目标）= 提供地图中的坐标。\n<b>/mapzoom</b> （数值）= 更改地图房间中的缩放级别。\n<b>/tplistadd</b> （成员编号）= 将一个玩家添加到允许传送你的列表中。\n<b>/tplistremove</b> （成员编号）= 从允许传送你的列表中移除一个玩家。\n<b>/tplistshow</b> = 显示允许传送你的玩家列表。
 Misc commands - * = more info when using\n<b>/callubc</b> = installs UBC GUI (to be used if it has failed during initialisation).\n<b>/login</b> (accountname) (password) = logs in a new account.\n<b>/pmenu</b> = direct access to Preferences screen.\n<b>/relog</b> = relogs.\n<b>/thmlogin</b> (options) shows/hides Credits and/or NPCs on login screen, when Themed mod used. *\n<b>/ulistadd</b> (membernumber) = adds a player to the list allowing to bypass Uwall.\n<b>/ulistremove</b> (membernumber) = removes a player from the list allowing to bypass Uwall.\n<b>/ulistshow</b> = displays list of players in your Ulist.\n<b>/xmenu</b> = direct access to Extensions screen.
 杂项命令 - * = 使用时获取更多信息\n<b>/callubc</b> = 安装 UBC GUI（如果初始化失败时使用）。\n<b>/login</b> （账户名）（密码）= 登录新账户。\n<b>/pmenu</b> = 直接进入偏好设置屏幕。\n<b>/relog</b> = 重新登录。\n<b>/thmlogin</b> （选项）在使用 Themed 模组时显示/隐藏登录屏幕上的制作人员名单和/或 NPC。*\n<b>/ulistadd</b> （成员编号）= 将一个玩家添加到允许绕过 Uwall 的列表中。\n<b>/ulistremove</b> （成员编号）= 从允许绕过 Uwall 的列表中移除一个玩家。\n<b>/ulistshow</b> = 显示你的 Ulist 中的玩家列表。\n<b>/xmenu</b> = 直接进入扩展屏幕。
-Settings commands\n<b>/bglist</b> displays the list of all available standard backgrounds.\n<b>/bgshow1</b> (bgnumber) = displays locally clickable link to a specific standard background and embedded picture.\n<b>/bgshow2</b> (bgnumber) = sends in chat link to a specific standard background. Clickable link and embedding possible if used with WCE feature.\n<b>/killpar</b> = kills UBC/Moaner parameters saved locally.\n<b>/message</b> (option) (message) = creates custom messages for specific command. *\n<b>/ulang</b> (language) = changes the UBC language (auto, en, cn, es).\n<b>/wtoggle</b> = toggles between UBC wardrobe and BC/BCX wardrobe.
-设置命令\n<b>/bglist</b> 显示所有可用标准背景的列表。\n<b>/bgshow1</b> （背景编号）= 在本地显示特定标准背景的可点击链接和嵌入图片。\n<b>/bgshow2</b> （背景编号）= 在聊天中发送特定标准背景的链接。如果使用 WCE 功能，可点击链接和嵌入。\n<b>/killpar</b> = 删除本地保存的 UBC/Moaner 参数。\n<b>/message</b> （选项）（消息）= 为特定命令创建自定义消息。*\n<b>/ulang</b> （语言）= 更改 UBC 的语言（auto、en、cn、es）。\n<b>/wtoggle</b> = toggles between UBC wardrobe and BC/BCX wardrobe.
+Settings commands\n<b>/bglist</b> displays the list of all available standard backgrounds.\n<b>/bgshow1</b> (bgnumber) = displays locally clickable link to a specific standard background and embedded picture.\n<b>/bgshow2</b> (bgnumber) = sends in chat link to a specific standard background. Clickable link and embedding possible if used with WCE feature.\n<b>/killpar</b> = kills UBC/Moaner parameters saved locally.\n<b>/message</b> (option) (message) = creates custom messages for specific command. *\n<b>/ulang</b> (language) = changes the UBC language (auto, en, cn, tw, es).\n<b>/wtoggle</b> = toggles between UBC wardrobe and BC/BCX wardrobe.
+设置命令\n<b>/bglist</b> 显示所有可用标准背景的列表。\n<b>/bgshow1</b> （背景编号）= 在本地显示特定标准背景的可点击链接和嵌入图片。\n<b>/bgshow2</b> （背景编号）= 在聊天中发送特定标准背景的链接。如果使用 WCE 功能，可点击链接和嵌入。\n<b>/killpar</b> = 删除本地保存的 UBC/Moaner 参数。\n<b>/message</b> （选项）（消息）= 为特定命令创建自定义消息。*\n<b>/ulang</b> （语言）= 更改 UBC 的语言（auto、en、cn、tw, es）。\n<b>/wtoggle</b> = toggles between UBC wardrobe and BC/BCX wardrobe.
 Talking commands - * = more info when using\n<b>/atalk</b> (stuffhere) = speaks once as an animal. *\n<b>/btalk</b> (stuffhere) = speaks once as a baby.\n<b>/gtalk</b> (talkmode) (stuffhere) = speaks once in specified gag talk. *\n<b>/murmur</b> (MemberNumber|Name|Nickname) (Message) = sends a whisper to a player. Error messages will not disappear.\n<b>/ping</b> (MemberNumber) (Message) = sends a beep to a player. Beep errors will not disappear.\n<b>/stalk</b> (stuttermode) (stuffhere) = speaks once in specified stuttering mode. *
 说话命令 - * = 使用时获取更多信息\n<b>/atalk</b> （话语）= 以动物身份说一次话。*\n<b>/btalk</b> （话语）= 以婴儿身份说一次话。\n<b>/gtalk</b> （说话模式）（话语）= 以指定的口塞说话模式说一次话。*\n<b>/murmur</b> （成员编号 | 姓名 | 昵称）（消息）= 向玩家发送耳语。错误消息不会消失。\n<b>/ping</b> （成员编号）（消息）= 向玩家发送提示音。提示音错误不会消失。\n<b>/stalk</b> （结巴模式）（话语）= 以指定的结巴模式说一次话。*
 Visual commands - * = more info when using\n<b>/allcolor</b> (colorcode) (category) (target) = changes color on current elements in specified category. *\n<b>/colorchanger</b> (anim) =  animation with color change. *\n<b>/itemcolor</b> (colorcode) = changes item color in selected slot. *\n<b>/layerset</b> (layernumber) (colorcode) = changes layer color of item in saved Item Slot. *\n<b>/layershow</b> = color info and saving of Item Slot.\n<b>/pose2</b> (pose) (target) = changes pose of any player. *\n<b>/trsee</b> (visor) (deafening module) (chin strap) = changes the settings of a worn Techno Helmet. * \n<b>/vrsee</b> (background) (mode) (game) = changes the settings of a worn VR Headset. *
@@ -1258,15 +1258,237 @@ You feel all your skills weakened. Changes can be seen in information panel.
 ：直接进入扩展菜单。
 (language): changes the UBC language. auto = same language as BC.
 （语言）：更改 UBC 的语言。auto = 与 BC 相同的语言。
-Use <b>/ulang</b> (language) to change the UBC language:\nauto = same language as BC (English when BC uses a language that UBC does not have)\nen = English - cn = Chinese - es = Spanish\nCurrent UBC language: {language}\nThis command saves your choice to your BC account. Don't use it if you prefer to choose UBC language before login as it will override the language settings stored in LocalStorage.
-使用 <b>/ulang</b> （语言）更改 UBC 的语言：\nauto = 与 BC 相同的语言（如果 UBC 没有 BC 使用的语言，则为英语）\nen = 英语 - cn = 中文 - es = 西班牙语\n当前 UBC 语言：{language}\n此命令会将您的选择保存至您的 BC 账户。如果您希望在登录前选择 UBC 语言，请勿使用此命令，因为它会覆盖存储在 LocalStorage（本地存储）中的设置。
+Use <b>/ulang</b> (language) to change the UBC language:\nauto = same language as BC (English when BC uses a language that UBC does not have)\nen = English - cn = Simplified Chinese - tw = Traditional Chinese - es = Spanish\nCurrent UBC language: {language}\nThis command saves your choice to your BC account. Don't use it if you prefer to choose UBC language before login as it will override the language settings stored in LocalStorage.
+使用 <b>/ulang</b> （语言）更改 UBC 的语言：\nauto = 与 BC 相同的语言（如果 UBC 没有 BC 使用的语言，则为英语）\nen = 英语 - cn = 中文 - tw = 繁體中文 - es = 西班牙语\n当前 UBC 语言：{language}\n此命令会将您的选择保存至您的 BC 账户。如果您希望在登录前选择 UBC 语言，请勿使用此命令，因为它会覆盖存储在 LocalStorage（本地存储）中的设置。
 UBC language: {language}
 UBC 语言：{language}
 UBC follows BC
 UBC 跟随 BC
 When ticked, UBC uses the BC language. Untick it to choose the UBC language yourself.
 勾选后，UBC 使用 BC 的语言。取消勾选可自行选择 UBC 的语言。
-UBC has no {language} translation yet, so it uses English or 中文: choose one on the left.
-UBC 还没有{language}翻译，因此使用 English 或中文：请在左边选择一个。
+UBC has no {language} translation yet, so it uses English, 中文 or 繁體中文: choose one on the left.
+UBC 还没有{language}翻译，因此使用 English 或中文 或繁體中文：请在左边选择一个。
 UBC language
 UBC 语言
+See more stars with the UBC options and commands!
+使用 UBC 的选项和命令，看到更多星星！
+Tip: Use the /uhelp command in chat or explore the wiki to better know all the UBC commands.
+提示：在聊天中使用 /uhelp 命令或浏览 wiki，以更好地了解所有 UBC 命令。
+Enjoy all the UBC options and commands!
+尽情享受 UBC 的所有选项和命令！
+Link to Icons8
+前往 Icons8
+UBC Wiki
+UBC Wiki
+Share Character Info background:
+分享角色信息背景：
+When enabled, other UBC users will see the standard BC background that you use for your Character Info screen.
+启用后，其他 UBC 用户将看到您在角色信息界面所使用的 BC 标准背景。
+Want to see shared Info background:
+想看分享的信息背景：
+When enabled, you will be able to see the standard BC background shared by other players on their Character Info screen.
+启用后，您可以看到其他玩家在其角色信息界面分享的 BC 标准背景。
+Toggle
+切换
+Enable hotkeys in info sheet:
+在信息页启用快捷键：
+These hotkeys are related to the background you use for your Character Info screen:                    D = Default background                 R = Random background              S = Select background. You can also use the B hotkey on your Character Info screen to toggle your wish to see or not the shared background used by other players on their Character Info screen.
+这些快捷键与您在角色信息界面使用的背景有关：D = 默认背景         R = 随机背景 S = 选择背景。         您还可以在角色信息界面按 B 键，切换是否要查看其他玩家在其角色信息界面分享的背景。
+Enable full location in maps:
+在地图中启用完整位置信息：
+When enabled, the /maproom and /mapz commands will always give the coordinates of other players in the map rooms, even if the Location Sharing is blocked. Note that the administrators will be informed that you use this cheat, if they have blocked Location Sharing and use one of these commands. So using this cheat in such rooms can lead to bad consequences. Be careful!
+启用后，即使位置分享已被屏蔽，/maproom 和 /mapz 命令仍会显示其他玩家在地图房间中的坐标。请注意，如果管理员屏蔽了位置分享而您使用了这些命令之一，他们会收到您正在使用此作弊功能的通知。因此，在此类房间使用此作弊功能可能会带来不良后果。请小心！
+Alphabetic order for Reputation and Skills:
+声望和技能按字母顺序排列：
+No pending friends in Friend List:
+好友列表中不显示待确认好友：
+When checked, the All Friends screen in Friend List will not display the pending (unconfirmed) friends.
+勾选后，好友列表的“所有好友”界面将不显示待确认（尚未确认）的好友。
+AFK time before message (1-60):
+发送消息前的挂机时间（1-60）：
+Input a number between 1 and 60 to set the number of minutes being AFK before an automatic message will be displayed in the chat to inform other players about your AFK status. By default, it is 10 minutes.
+输入 1 到 60 之间的数字，设置挂机多少分钟后，在聊天中自动显示消息告知其他玩家您正在挂机。默认为 10 分钟。
+Enable automatic AFK message:
+启用自动挂机消息：
+When enabled, an automatic message will be displayed in the chat to inform other players about your AFK status when you are in this status since the time you have set for this feature. It will also activate the AFK icon, and will be repeated every 30 minutes after the first message. Note: When you are no longer AFK, the 'forced' setting with the AFK icon will not be modified, you need to change it manually if this is what you want.
+启用后，当您的挂机时间达到为此功能设置的时长时，聊天中会自动显示消息告知其他玩家您正在挂机。同时会启用挂机图标，并在第一条消息之后每 30 分钟重复一次。注意：当您不再挂机时，挂机图标的“强制”设置不会被更改，如有需要请手动更改。
+Control item animation (0-2):
+控制道具动画（0-2）：
+Input a number between 0 and 2 to control animation integrated in some items such as the futuristic crate: 0 No control - 1 Partial control (2 updates per second) - 2 Full control (no animation). Important note: alteration of the item animation can lead in some cases to unexpected effects, such as graphical issues, bugs or discrepancies. Use it only if you're experiencing lagging problems.
+输入 0 到 2 之间的数字，控制某些道具（例如未来派板条箱）内置的动画：        0 不控制                                        1 部分控制（每秒更新 2 次）         2 完全控制（无动画）。                   重要提示：更改道具动画有时可能导致意外效果，例如画面问题、错误或显示不一致。仅在遇到卡顿问题时使用。
+Disable effect on beep screen:
+禁用呼叫界面特效：
+By default, BC applies a transparent effect on the beep screen of the friend list. If you don't like that, just select this setting!
+默认情况下，BC 会在好友列表的呼叫界面上应用透明特效。如果您不喜欢，勾选此设置即可！
+Disable gray effect in wardrobe:
+禁用衣柜灰色特效：
+By default, BC applies a gray effect on the top bar of the wardrobe. If you don't like that, just select this setting!
+默认情况下，BC 会在衣柜的顶部栏应用灰色特效。如果您不喜欢，勾选此设置即可！
+Disable zebra effect on BC screens:
+禁用 BC 界面的斑马纹特效：
+By default, BC applies a zebra effect on several screens (Chat, Gender, Graphics, Immersion, Online). If you don't like that, just select this setting!
+默认情况下，BC 会在多个界面（聊天、性别、图形、沉浸、在线）上应用斑马纹特效。如果您不喜欢，勾选此设置即可！
+Enable all UBC changes in Chat Search:
+在聊天室搜索中启用所有 UBC 改动：
+If you uncheck this setting, UBC will use the standard BC Chat Search top bar and menu, and will not display the UBC bottom bar in Chat Search. However, the location for this bar will remain empty.
+如果取消勾选此设置，UBC 将使用 BC 标准的聊天室搜索顶部栏和菜单，且不在聊天室搜索中显示 UBC 底部栏。但该栏的位置会保留空白。
+Remove UBC bottom bar in Chat Search:
+移除聊天室搜索中的 UBC 底部栏：
+Enable all UBC changes in the Wardrobe:
+在衣柜中启用所有 UBC 改动：
+If you uncheck this setting, UBC will use the standard BC Wardrobe.
+如果取消勾选此设置，UBC 将使用 BC 标准衣柜。
+I'm currently AFK. Please be patient or come back later!
+我现在正在挂机。请耐心等待或稍后再来！
+ULTRAbc {UBCver} Ready!
+ULTRAbc {UBCver} 已就绪！
+OUT
+离开
+Slow Exit
+缓慢离开
+Fast Exit
+快速离开
+FREE
+解缚
+Total Release
+完全解缚
+FilterMode
+筛选模式
+NormalMode
+普通模式
+First rooms with friends
+优先显示有好友的房间
+AutoJoin feature:
+自动加入功能：
+Language
+语言
+Room Size
+房间人数
+Maximum Players in Room
+房间最大人数
+{tmpname} swallows a sleeping pill and drinks a glass of water. {pronoun1} falls asleep very quickly.
+{tmpname}吞下一片安眠药并喝了一杯水。{pronoun1}很快就睡着了。
+{tmpname} feeds {name} a sleeping pill and gives {pronoun2} a glass of water. {name} falls asleep very quickly.
+{tmpname}喂{name}吃下一片安眠药，并给{pronoun2}一杯水。{name}很快就睡着了。
+Disable shared background
+停用背景分享
+Enable shared background
+启用背景分享
+Gold
+金
+Silver
+银
+Bronze
+铜
+Keys found: {keys}.
+已找到的钥匙：{keys}。
+Does not use ULTRAbc.
+未使用 ULTRAbc。
+Does not use Uwall.
+未使用 Uwall。
+Is an ULTRAbc user.
+是 ULTRAbc 用户。
+UBC in no-escape mode
+UBC 处于禁止逃脱模式
+Has enabled Uwall.
+已启用 Uwall。
+Has disabled Uwall.
+已停用 Uwall。
+Invalid color. Use hex format like #RRGGBB or #RGB.
+颜色无效。请使用 #RRGGBB 或 #RGB 这样的十六进制格式。
+Invalid category. Use a number between 1 and 5, for the category you want to color: 1 = Items - 2 = Clothes (excluding cosplay) - 3 = Cosplay - 4 = Body - 5 = All categories.
+类别无效。请使用 1 到 5 之间的数字指定要上色的类别：1 = 道具 - 2 = 衣服（不含 cosplay） - 3 = cosplay - 4 = 身体 - 5 = 所有类别。
+items.
+道具。
+clothes.
+衣服。
+body.
+身体。
+items, clothes, cosplay and body.
+道具、衣服、cosplay 和身体。
+Please include words to say after the animal number.
+请在动物编号后输入要说的话。
+(vibe level) (orgasm mode) (lock time): puts heart locks on yourself and configures them.
+（振动等级）（高潮模式）（锁定时间）：给自己戴上心形锁并进行配置。
+Heart locks applied and configured.
+心形锁已锁上并配置完成。
+https://www.bondage-europe.com/{BCver}/BondageClub/Backgrounds/{name}.jpg
+https://www.bondage-europe.com/{BCver}/BondageClub/Backgrounds/{name}.jpg
+(custom name): creates a custom name, that does not require to satisfy some conditions.
+（自定义名字）：创建自定义名字，无需满足某些条件。
+Custom name deleted
+自定义名字已删除
+Custom name created or modified
+自定义名字已创建或修改
+Maximum 20 characters (spaces included)!
+最多 20 个字符（包括空格）！
+(member number) (owning days) (owner name): sets a custom owner, that will be displayed in your profile.
+（成员编号）（所属天数）（主人名字）：设置自定义主人，将显示在您的个人资料中。
+Invalid member number. It must be a positive integer.
+成员编号无效。必须是正整数。
+Invalid days. It must be a positive integer.
+天数无效。必须是正整数。
+The number of owning days can't exceed the number of days you are in the game ({gameDaysNumber}).
+所属天数不能超过您进入游戏的天数（{gameDaysNumber}）。
+Maximum 20 characters for the name (spaces included)!
+名字最多 20 个字符（包括空格）！
+Name contains invalid characters. Allowed: letters, numbers, spaces, apostrophe (') and hyphen (-).
+名字包含无效字符。允许使用：字母、数字、空格、撇号（'）和连字符（-）。
+Custom owner deleted
+自定义主人已删除
+Custom owner created or modified
+自定义主人已创建或修改
+(custom title): creates a custom title, that does not require to satisfy some conditions.
+（自定义头衔）：创建自定义头衔，无需满足某些条件。
+Custom title deleted
+自定义头衔已删除
+Custom title created or modified
+自定义头衔已创建或修改
+Maximum 25 characters (spaces included)!
+最多 25 个字符（包括空格）！
+Please include words to say after the gagtalk level.
+请在口塞交谈等级后输入要说的话。
+AssetGroup = {Target}
+部位组 = {Target}
+Locked with {Lock}
+锁具：{Lock}
+Layer {ly} = {Name} - {Color2}
+图层 {ly} = {Name} - {Color2}
+Layer {ly} = {Name1} - {Name2} - {Color2}
+图层 {ly} = {Name1} - {Name2} - {Color2}
+disabled
+已禁用
+enabled
+已启用
+This player has enabled the UBC cheat to get coordinates of other players in the map.
+该玩家启用了 UBC 作弊功能，可获取地图中其他玩家的坐标。
+Location Sharing blocked - {exinfo}
+位置分享已屏蔽 - {exinfo}
+West
+西
+East
+东
+North
+北
+South
+南
+You're too heavily tied to exercise.
+您被绑得太紧，无法锻炼。
+: relogs.
+：重新登录。
+(lock time) (timer type) (anticheat1): sets the time, timer type and anticheat for all current devious locks on yourself.
+（锁定时间）（计时器类型)（反作弊1）：设置当前对您自身施加的所有恶意锁定的时间、计时器类型和反作弊功能。
+The setdevious command must be followed by three numbers for lock time, timer type and anticheat option.\nThe time is expressed in hours. The minimum is 1 hour. Use 0 for unlimited time.\nUse ? if you want a time randomly choosen by the game (between 1 and 720 hours).\nFor the timer type, use 0 (= real-time ) or 1 (= online).\nFor the anticheat option, use 0 ( = disabled) or 1 ( = enabled).\nNote: the settings will not automatically be reflected in the DOGS interface, you will see them only after a full relog.\nIt is recommended to make this full relog immediately after correct execution of this command to preserve the updated data.
+setdevious 命令后必须跟三个数字，分别用于设置锁定时间、计时器类型和反作弊选项。\n时间以小时为单位，最少 1 小时。0 表示无限时间。\n如果想让游戏随机选择时间（1 到 720 小时之间），请使用 ?。\n计时器类型请使用 0（= 实时）或 1（= 在线）。\n反作弊选项请使用 0（= 禁用）或 1（= 启用）。\n注意：这些设置不会自动反映在 DOGS 界面中，需要完全重新登录后才能看到。\n建议在命令正确执行后立即完全重新登录，以保存更新后的数据。
+Settings for your devious locks have been updated. Please make now a full relog to preserve the updated data!
+您的邪恶锁具设置已更新。请现在完全重新登录，以保存更新后的数据！
+Mode changed for one of your vibes!
+您的一个振动器的模式已更改！
+Please input the awcode (Compatible with BCG).
+请输入 awcode（与 BCG 兼容）。
+: toggles between UBC wardrobe and BC/BCX wardrobe.
+：在 UBC 衣柜和 BC/BCX 衣柜之间切换。
+The BC/BCX wardrobe is now enabled.
+现已启用 BC/BCX 衣柜。
+The UBC wardrobe is now enabled.
+现已启用 UBC 衣柜。
